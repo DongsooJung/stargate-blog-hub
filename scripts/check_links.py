@@ -21,7 +21,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 BASE = os.environ.get("BASE_URL", "https://blog.stargateedu.co.kr/")
-PAGES = ["", "app/", "posts/", "math/", "reading/", "career-trends/"]
+PAGES = ["", "app/", "archive/", "posts/", "math/", "reading/", "career-trends/"]
 FEEDS = ["math/posts.json", "posts/posts.json"]
 CHECK_EXTERNAL = os.environ.get("CHECK_EXTERNAL") == "1"
 OUT = os.environ.get("BROKEN_OUT", "broken-links.txt")
