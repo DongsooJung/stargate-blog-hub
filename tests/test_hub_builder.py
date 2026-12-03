@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -77,9 +78,11 @@ class HubBuilderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / "index.html"
             output.write_text("last good page", encoding="utf8")
-            with patch.object(hub, "OUTPUT_PATH", output), patch.object(hub, "fetch_feed", return_value=[]):
+            archive = Path(folder) / "archive" / "posts.json"
+            with patch.object(hub, "OUTPUT_PATH", output), patch.object(hub, "ARCHIVE_PATH", archive), patch.object(hub, "fetch_feed", return_value=[]):
                 self.assertEqual(hub.main(), 1)
             self.assertEqual(output.read_text(encoding="utf8"), "last good page")
+            self.assertFalse(archive.exists())
 
     def test_same_posts_keep_existing_page_and_new_post_rewrites_it(self):
         post = {"link":"https://example.com/post", "title":"같은 글", "channel":"test", "icon":"x", "color":"#000", "date":"2026-10-16", "published_at":"2026-10-16T20:00:00+09:00", "display_date":"2026.10.16", "display_time":"20:00", "sort_key": 1}
@@ -88,14 +91,52 @@ class HubBuilderTests(unittest.TestCase):
             output = Path(folder) / "index.html"
             previous = hub.render([post], updated="2000-01-01 00:00 KST")
             output.write_text(previous, encoding="utf8")
-            with patch.object(hub, "OUTPUT_PATH", output), patch.object(hub, "fetch_feed", return_value=[post]):
+            archive = Path(folder) / "archive" / "posts.json"
+            with patch.object(hub, "OUTPUT_PATH", output), patch.object(hub, "ARCHIVE_PATH", archive), patch.object(hub, "fetch_feed", return_value=[post]):
                 self.assertEqual(hub.main(), 0)
             self.assertEqual(output.read_text(encoding="utf8"), previous)
-            with patch.object(hub, "OUTPUT_PATH", output), patch.object(hub, "fetch_feed", return_value=[post, new_post]):
+            self.assertEqual(json.loads(archive.read_text(encoding="utf8"))["count"], 1)
+            with patch.object(hub, "OUTPUT_PATH", output), patch.object(hub, "ARCHIVE_PATH", archive), patch.object(hub, "fetch_feed", return_value=[post, new_post]):
                 self.assertEqual(hub.main(), 0)
+            self.assertEqual(json.loads(archive.read_text(encoding="utf8"))["count"], 2)
             rewritten = output.read_text(encoding="utf8")
             self.assertIn("새 글", rewritten)
             self.assertNotIn("2000-01-01 00:00 KST", rewritten)
+
+    def test_archive_accumulates_and_never_drops_posts_that_left_the_feed(self):
+        def post(n, title=None, summary="본문"):
+            return {"channel": "test", "title": title or f"글 {n}", "link": f"https://example.com/post/{n}", "date": f"2026-10-{n:02}",
+                    "published_at": f"2026-10-{n:02}T09:00:00+09:00", "summary": summary, "icon": "x", "color": "#000", "sort_key": n}
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "archive" / "posts.json"
+            self.assertEqual(hub.update_archive([post(1), post(2)], archive, today="2026-10-02"), 2)
+            first = archive.read_text(encoding="utf8")
+            # 같은 글만 다시 들어오면 파일을 건드리지 않음
+            self.assertEqual(hub.update_archive([post(2), post(1)], archive, today="2026-10-03"), 0)
+            self.assertEqual(archive.read_text(encoding="utf8"), first)
+            # 피드에서 1번 글이 밀려나고 3번이 들어와도 1번은 남고, 2번은 제목만 갱신
+            self.assertEqual(hub.update_archive([post(2, title="고친 제목", summary=""), post(3), post(3)], archive, today="2026-10-04"), 1)
+            data = json.loads(archive.read_text(encoding="utf8"))
+            self.assertEqual(data["count"], 3)
+            self.assertEqual([p["link"][-1] for p in data["posts"]], ["3", "2", "1"])
+            second = data["posts"][1]
+            self.assertEqual((second["title"], second["summary"], second["first_seen"]), ("고친 제목", "본문", "2026-10-02"))
+            self.assertEqual(data["posts"][0]["first_seen"], "2026-10-04")
+            self.assertNotIn("sort_key", second)
+            # 깨진 파일은 덮어쓰지 않음
+            archive.write_text("{broken", encoding="utf8")
+            self.assertEqual(hub.update_archive([post(4)], archive), 0)
+            self.assertEqual(archive.read_text(encoding="utf8"), "{broken")
+
+    def test_archive_takes_whole_feed_while_homepage_keeps_five_per_channel(self):
+        entries = [{"title": f"글 {i}", "link": f"https://example.com/post/{i}", "published": f"2026-10-16T{i:02}:00:00+09:00",
+                    "summary": "<p>첫 <b>문단</b></p><script>x()</script> &amp; 끝"} for i in range(1, 9)]
+        parsed = feedparser.FeedParserDict(entries=entries, bozo=False)
+        with patch.object(hub.feedparser, "parse", return_value=parsed):
+            everything = hub.fetch_feed("test", {"url": "https://example.com/rss", "icon": "x", "color": "#000"}, limit=0)
+        self.assertEqual(len(everything), 8)
+        self.assertEqual(everything[0]["summary"], "첫 문단 & 끝")
+        self.assertEqual([p["title"] for p in hub.top_per_channel(everything)], ["글 8", "글 7", "글 6", "글 5", "글 4"])
 
 
 if __name__ == "__main__":

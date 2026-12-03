@@ -11,6 +11,7 @@ blog.stargateedu.co.kr 허브 인덱스 빌더
     2) 제목·주소를 정리하고 중복 제거 → 발행 시각순 20개로 정렬
     3) templates/허브_템플릿.html 을 렌더링
     4) 리포 루트의 index.html 을 원자적으로 갱신
+    5) 수집한 모든 글을 archive/posts.json 에 누적 저장 (한 번 들어온 글은 지우지 않음)
 
 환경 변수:
     TEMPLATE_PATH  : 템플릿 경로 (기본 templates/허브_템플릿.html)
@@ -18,6 +19,7 @@ blog.stargateedu.co.kr 허브 인덱스 빌더
     FEED_TIMEOUT   : RSS 타임아웃 초 (기본 15)
     MAX_PER_FEED   : 채널당 최대 수집 수 (기본 5)
     TOP_N          : 전체 상위 표시 수 (기본 20)
+    ARCHIVE_PATH   : 누적 아카이브 경로 (기본 archive/posts.json)
 
 로컬 테스트:
     pip install -r scripts/requirements.txt
@@ -26,6 +28,7 @@ blog.stargateedu.co.kr 허브 인덱스 빌더
 
 from __future__ import annotations
 
+import json
 import os
 import sys
 import socket
@@ -82,6 +85,8 @@ FEED_TIMEOUT = int(os.environ.get("FEED_TIMEOUT", "15"))
 BASE_DIR      = Path(__file__).resolve().parent.parent
 TEMPLATE_PATH = Path(os.environ.get("TEMPLATE_PATH", BASE_DIR / "templates" / "허브_템플릿.html"))
 OUTPUT_PATH   = Path(os.environ.get("OUTPUT_PATH",   BASE_DIR / "index.html"))
+ARCHIVE_PATH  = Path(os.environ.get("ARCHIVE_PATH",  BASE_DIR / "archive" / "posts.json"))
+SUMMARY_LIMIT = 2000  # 아카이브에 보관하는 본문 발췌 최대 글자 수
 # 기존 index.html의 수집 시각(템플릿 <meta name="generator">)을 읽어 내용 변경 여부를 판정합니다.
 UPDATED_RE    = re.compile(r'<meta name="generator" content="stargate-blog-hub · ([^"]+)">')
 
@@ -200,8 +205,20 @@ def select_posts(posts: list[dict], limit: int = TOP_N) -> list[dict]:
     return selected
 
 
-def fetch_feed(channel: str, meta: dict) -> list[dict]:
-    """단일 RSS 파싱."""
+def clean_summary(entry: dict) -> str:
+    """RSS 본문 발췌에서 태그를 걷어낸 순수 텍스트. 원문 채널이 닫혀도 내용이 남도록 보관합니다."""
+    raw = entry.get("summary") or entry.get("description") or ""
+    if not raw:
+        content = entry.get("content") or []
+        raw = content[0].get("value", "") if content and isinstance(content[0], dict) else ""
+    text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", str(raw))
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    return re.sub(r"\s+", " ", text).strip()[:SUMMARY_LIMIT]
+
+
+def fetch_feed(channel: str, meta: dict, limit: int | None = None) -> list[dict]:
+    """단일 RSS 파싱. limit=0 이면 피드에 있는 글 전부(아카이브용)를 돌려줍니다."""
+    limit = MAX_PER_FEED if limit is None else limit
     socket.setdefaulttimeout(FEED_TIMEOUT)
     try:
         parsed = feedparser.parse(meta["url"])
@@ -233,11 +250,85 @@ def fetch_feed(channel: str, meta: dict) -> list[dict]:
             "display_date": stamp.strftime("%Y.%m.%d") if stamp else "날짜 확인 중",
             "display_time": stamp.strftime("%H:%M") if stamp else "",
             "sort_key": stamp.timestamp() if stamp else 0,
+            "summary": clean_summary(entry),
         })
-        if len(posts) >= MAX_PER_FEED:
+        if limit and len(posts) >= limit:
             break
     log("INFO", f"{channel}: {len(posts)}개 수집")
     return posts
+
+
+# ───────────────────────────────────────────────────────────────────
+# 누적 아카이브
+# ───────────────────────────────────────────────────────────────────
+
+ARCHIVE_FIELDS = ("channel", "title", "link", "date", "published_at", "summary")
+
+
+def top_per_channel(posts: list[dict], limit: int = MAX_PER_FEED) -> list[dict]:
+    """첫 화면용: 채널마다 최신 limit 개만 남깁니다(전체 수집분은 아카이브로 갑니다)."""
+    kept, counts = [], {}
+    for post in sorted(posts, key=lambda post: post.get("sort_key", 0), reverse=True):
+        channel = post.get("channel", "")
+        if counts.get(channel, 0) < limit:
+            counts[channel] = counts.get(channel, 0) + 1
+            kept.append(post)
+    return kept
+
+
+def update_archive(posts: list[dict], path: Path | None = None, today: str | None = None) -> int:
+    """수집한 글을 아카이브에 덧붙입니다. 반환값은 새로 추가된 글 수.
+
+    - 이미 있는 글은 지우지 않습니다. RSS 에서 밀려났거나 원문이 사라져도 남습니다.
+    - 같은 글이 다시 들어오면 제목·발췌만 최신으로 고치고 first_seen 은 유지합니다.
+    - 내용이 바뀌지 않으면 파일을 다시 쓰지 않아 빈 커밋이 생기지 않습니다.
+    - 기존 파일을 읽지 못하면 덮어쓰지 않고 건너뜁니다(누적분 보호).
+    """
+    path = path or ARCHIVE_PATH
+    today = today or datetime.now(KST).strftime("%Y-%m-%d")
+    existing: list[dict] = []
+    if path.exists():
+        try:
+            existing = json.loads(path.read_text(encoding="utf-8")).get("posts", [])
+            if not isinstance(existing, list):
+                raise ValueError("posts 가 목록이 아님")
+        except (OSError, ValueError, AttributeError) as exc:
+            log("ERROR", f"아카이브를 읽지 못해 갱신을 건너뜁니다: {exc}")
+            return 0
+
+    by_key = {article_key(item["link"]): item for item in existing if isinstance(item, dict) and item.get("link")}
+    added = 0
+    for post in posts:
+        if not post.get("link"):
+            continue
+        key = article_key(post["link"])
+        record = {field: post.get(field, "") for field in ARCHIVE_FIELDS}
+        old = by_key.get(key)
+        if old is None:
+            added += 1
+            record["first_seen"] = today
+        else:
+            record["first_seen"] = old.get("first_seen", today)
+            # 피드가 날짜·발췌를 빼고 보내는 날에도 예전에 받아 둔 값은 지키기
+            for field in ("date", "published_at", "summary"):
+                record[field] = record[field] or old.get(field, "")
+        by_key[key] = record
+
+    merged = sorted(by_key.values(), key=lambda item: (item.get("published_at", ""), item.get("link", "")), reverse=True)
+    if path.exists() and merged == existing:
+        return 0
+
+    payload = {
+        "updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
+        "count": len(merged),
+        "posts": merged,
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    tmp.replace(path)
+    log("NOTICE", f"아카이브 갱신 — 새 글 {added}개 · 누적 {len(merged)}개")
+    return added
 
 
 # ───────────────────────────────────────────────────────────────────
@@ -275,13 +366,17 @@ def main() -> int:
         log("ERROR", f"템플릿 파일 없음: {TEMPLATE_PATH}")
         return 2
 
-    all_posts: list[dict] = []
+    collected: list[dict] = []
     for ch, meta in FEEDS.items():
-        all_posts.extend(fetch_feed(ch, meta))
+        collected.extend(fetch_feed(ch, meta, limit=0))
 
-    if not all_posts:
+    if not collected:
         log("ERROR", "수집된 글 없음 — 기존 index.html을 보존합니다.")
         return 1
+
+    # 피드에 실린 글 전부를 누적 저장하고, 첫 화면은 예전처럼 채널당 최신 글만 씁니다.
+    update_archive(collected)
+    all_posts = top_per_channel(collected)
     top_posts = select_posts(all_posts)
 
     if OUTPUT_PATH.exists() and unchanged_except_timestamp(top_posts, OUTPUT_PATH.read_text(encoding="utf-8")):
