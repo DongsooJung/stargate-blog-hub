@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전체 아카이브 | Stargate Blog</title>
+<meta name="description" content="스타게이트 블로그 여러 채널에 쓴 글을 지우지 않고 쌓아 두는 전체 기록. 연도·월별로 훑어보고 주제와 검색어로 찾습니다.">
+<meta property="og:title" content="전체 아카이브 | Stargate Blog">
+<meta property="og:description" content="여러 채널에 쓴 글을 연도·월별로 쌓아 두는 전체 기록">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blog.stargateedu.co.kr/archive/">
+<link rel="canonical" href="https://blog.stargateedu.co.kr/archive/">
+<meta name="theme-color" content="#0B3D91">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans KR","Pretendard","Malgun Gothic",sans-serif;
+       background:#FAFBFC;color:#1A1A1A;line-height:1.6}
+  a{color:#0B3D91}
+  .skip-link{position:absolute;left:-9999px;top:0;background:#0B3D91;color:#fff;padding:10px 16px;z-index:50}
+  .skip-link:focus{left:8px;top:8px}
+
+  .hero{background:linear-gradient(135deg,#0B3D91 0%,#1E5BC6 100%);color:#fff;
+        padding:72px 20px 54px;text-align:center}
+  .hero .eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.14em;opacity:.75;text-transform:uppercase}
+  .hero h1{font-size:2.3rem;margin:10px 0 12px;letter-spacing:-.03em;line-height:1.25}
+  .hero p{font-size:1.02rem;opacity:.9;max-width:660px;margin:0 auto}
+  .nav-pills{margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .nav-pills a{background:rgba(255,255,255,.15);color:#fff;padding:8px 16px;border-radius:20px;
+               text-decoration:none;font-size:.9rem;border:1px solid rgba(255,255,255,.3);transition:all .2s}
+  .nav-pills a:hover{background:#fff;color:#0B3D91}
+  .nav-pills a[aria-current="page"]{background:#fff;color:#0B3D91;font-weight:600}
+
+  .container{max-width:900px;margin:0 auto;padding:44px 20px 64px}
+  .feed-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+             border-left:4px solid #0B3D91;padding-left:12px;margin-bottom:6px}
+  .feed-head h2{font-size:1.5rem;color:#0B3D91;letter-spacing:-.02em}
+  .updated-pill{font-size:.72rem;background:#E8F0F7;color:#1E5BC6;padding:4px 10px;
+                border-radius:10px;font-weight:500;white-space:nowrap}
+  .lede{color:#666;font-size:.92rem;margin:0 0 20px 16px}
+
+  .search{display:flex;gap:8px;margin-bottom:14px}
+  .search input{flex:1;min-width:0;border:1px solid #C5CDE0;border-radius:12px;padding:11px 14px;
+                font:500 .95rem inherit;background:#fff;color:#1A1A1A}
+  .search input:focus{outline:2px solid #1E5BC6;outline-offset:1px;border-color:#1E5BC6}
+  .search button{border:1px solid #C5CDE0;background:#fff;color:#444;border-radius:12px;padding:0 16px;
+                 font:500 .88rem inherit;cursor:pointer}
+  .search button:hover{border-color:#0B3D91;color:#0B3D91}
+
+  .filter-label{font-size:.76rem;font-weight:700;color:#6C757D;letter-spacing:.04em;margin:14px 0 7px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px}
+  .filters button{background:#fff;border:1px solid #C5CDE0;color:#444;padding:7px 14px;
+                  border-radius:20px;font:500 .86rem inherit;cursor:pointer;transition:all .2s}
+  .filters button:hover{border-color:#0B3D91;color:#0B3D91}
+  .filters button[aria-pressed="true"]{background:#0B3D91;border-color:#0B3D91;color:#fff;font-weight:600}
+  .filters button .n{opacity:.7;font-size:.78rem;margin-left:4px}
+
+  .result-line{margin:22px 0 4px;font-size:.88rem;color:#444}
+  .result-line strong{color:#0B3D91}
+
+  .year{margin-top:30px}
+  .year > h3{font-size:1.35rem;color:#0B3D91;letter-spacing:-.02em;border-bottom:2px solid #0B3D91;
+             padding-bottom:6px;display:flex;align-items:baseline;gap:10px}
+  .year > h3 .n,.month > h4 .n{font-size:.8rem;font-weight:500;color:#6C757D}
+  .month{margin-top:18px}
+  .month > h4{font-size:1rem;color:#1A1A1A;margin-bottom:8px;display:flex;align-items:baseline;gap:8px}
+  .items{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .item{background:#fff;border:1px solid #E5E9F0;border-radius:12px;padding:13px 16px;transition:all .2s}
+  .item:hover{border-color:#0B3D91;box-shadow:0 4px 14px rgba(11,61,145,.08)}
+  .item .head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:5px}
+  .item .ch{font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:10px;color:var(--chip,#0B3D91);
+            border:1px solid color-mix(in srgb,var(--chip,#0B3D91) 40%,transparent);
+            background:color-mix(in srgb,var(--chip,#0B3D91) 10%,transparent)}
+  .item time{font-size:.76rem;color:#888}
+  .item a.title{font-size:1rem;font-weight:700;line-height:1.45;letter-spacing:-.02em;text-decoration:none;color:#1A1A1A}
+  .item a.title:hover{color:#0B3D91;text-decoration:underline}
+  .item p{font-size:.86rem;color:#555;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;
+          -webkit-box-orient:vertical;overflow:hidden}
+  mark{background:#FFF1B8;color:inherit;border-radius:3px;padding:0 1px}
+
+  .status{padding:22px;text-align:center;color:#666;font-size:.9rem;background:#fff;
+          border:1px dashed #C5CDE0;border-radius:10px;margin-top:22px}
+  .more{display:flex;justify-content:center;margin-top:26px}
+  .more button{background:#0B3D91;color:#fff;border:none;border-radius:20px;padding:10px 24px;
+               font:600 .9rem inherit;cursor:pointer}
+  .more button:hover{background:#1E5BC6}
+  [hidden]{display:none !important}
+
+  footer{background:#1A1F2E;color:#A8B0BD;padding:30px 20px;text-align:center;font-size:.86rem}
+  footer a{color:#fff;text-decoration:none;margin:0 8px}
+
+  @media (max-width:640px){
+    .hero h1{font-size:1.8rem} .hero p{font-size:.94rem}
+    .feed-head{flex-direction:column;align-items:flex-start}
+  }
+</style>
+<link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="hero">
+  <div class="eyebrow">Stargate Blog · Archive</div>
+  <h1>전체 아카이브</h1>
+  <p>여러 채널에 쓴 글을 지우지 않고 한곳에 쌓아 둡니다.<br>
+     연도와 월로 훑어보고, 주제와 검색어로 찾습니다.</p>
+  <nav class="nav-pills" aria-label="주요 메뉴">
+    <a href="/">🏠 블로그 허브</a>
+    <a href="/archive/" aria-current="page">🗂️ 전체 아카이브</a>
+    <a href="/posts/">✍️ 직접 쓴 글</a>
+    <a href="/reading/">📚 독서 기록</a>
+    <a href="https://www.stargateedu.co.kr/">🌐 포털</a>
+  </nav>
+</header>
+
+<main id="main" class="container">
+  <div class="feed-head">
+    <h2>쌓인 글</h2>
+    <span class="updated-pill" id="updated">불러오는 중…</span>
+  </div>
+  <p class="lede" id="lede">글 목록을 불러오고 있습니다.</p>
+
+  <form class="search" id="searchForm" role="search" aria-label="아카이브 검색">
+    <input id="q" type="search" autocomplete="off" placeholder="제목이나 본문에서 찾기 (예: 금리, KOI)" aria-label="검색어">
+    <button type="button" id="reset">초기화</button>
+  </form>
+
+  <div class="filter-label" id="channelLabel">주제</div>
+  <div class="filters" id="channels" role="group" aria-labelledby="channelLabel"></div>
+  <div class="filter-label" id="yearLabel">연도</div>
+  <div class="filters" id="years" role="group" aria-labelledby="yearLabel"></div>
+
+  <p class="result-line" id="result" role="status" aria-live="polite"></p>
+  <div id="list"></div>
+  <div class="status" id="status" hidden></div>
+  <div class="more"><button type="button" id="more" hidden>이전 글 더 보기 ↓</button></div>
+
+  <noscript><div class="status">이 화면은 자바스크립트로 목록을 그립니다. 원본 데이터는 <a href="./posts.json">posts.json</a> 에서 볼 수 있습니다.</div></noscript>
+</main>
+
+<footer>
+  <p>&copy; 2026 Stargate Corporation · 주식회사 별의문</p>
+  <p>
+    <a href="/">blog.stargateedu.co.kr</a> |
+    <a href="https://www.stargateedu.co.kr/">stargateedu.co.kr</a> |
+    <a href="https://shop.stargateedu.co.kr/">shop</a>
+  </p>
+  <p style="margin-top:8px;font-size:.72rem;opacity:.6">매시간 새 글을 덧붙입니다 · 한 번 쌓인 글은 지우지 않습니다</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var PAGE = 150;                       // 한 번에 그리는 글 수
+  var COLORS = {
+    "부동산·경제": "#18794e", "수학·AI": "#1E5BC6", "정치·데이터": "#c2410c",
+    "Google Blog": "#b84b00", "YouTube 우주인": "#c81e1e"
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var all = [], state = { q: "", ch: "", y: "" }, shown = PAGE;
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function safeUrl(value) {
+    try {
+      var url = new URL(String(value || ""));
+      return (url.protocol === "https:" || url.protocol === "http:") ? url.href : "";
+    } catch (e) { return ""; }
+  }
+
+  // 검색어를 <mark> 로 감싸되, 글 내용은 항상 텍스트 노드로만 넣습니다.
+  function highlight(node, text, terms) {
+    if (!terms.length) { node.textContent = text; return; }
+    var lower = text.toLowerCase(), pos = 0;
+    while (pos < text.length) {
+      var best = -1, len = 0;
+      for (var i = 0; i < terms.length; i++) {
+        var at = lower.indexOf(terms[i], pos);
+        if (at !== -1 && (best === -1 || at < best)) { best = at; len = terms[i].length; }
+      }
+      if (best === -1) break;
+      if (best > pos) node.appendChild(document.createTextNode(text.slice(pos, best)));
+      node.appendChild(el("mark", "", text.slice(best, best + len)));
+      pos = best + len;
+    }
+    if (pos < text.length) node.appendChild(document.createTextNode(text.slice(pos)));
+  }
+
+  // 검색어가 본문 뒤쪽에 있으면 그 주변을 발췌로 보여 줍니다.
+  function excerpt(summary, terms) {
+    if (!summary) return "";
+    var at = -1, lower = summary.toLowerCase();
+    for (var i = 0; i < terms.length && at === -1; i++) at = lower.indexOf(terms[i]);
+    if (at > 90) return "… " + summary.slice(at - 60, at + 180);
+    return summary.slice(0, 240);
+  }
+
+  function terms() {
+    return state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  }
+
+  function matches(post, words, ignore) {
+    if (ignore !== "ch" && state.ch && post.channel !== state.ch) return false;
+    if (ignore !== "y" && state.y && post.year !== state.y) return false;
+    for (var i = 0; i < words.length; i++) if (post.haystack.indexOf(words[i]) === -1) return false;
+    return true;
+  }
+
+  function buttons(box, key, values, counts, total) {
+    box.textContent = "";
+    [""].concat(values).forEach(function (value) {
+      var button = el("button", "", value || "전체");
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(state[key] === value));
+      button.appendChild(el("span", "n", String(value ? (counts[value] || 0) : total)));
+      button.addEventListener("click", function () { state[key] = value; shown = PAGE; sync(); render(); });
+      box.appendChild(button);
+    });
+  }
+
+  function render() {
+    var words = terms();
+    var hits = all.filter(function (post) { return matches(post, words); });
+
+    // 필터 단추의 숫자는 "다른 조건은 그대로 둔 채 이것을 고르면 몇 건인지" 를 보여 줍니다.
+    var byChannel = {}, byYear = {}, forChannel = 0, forYear = 0;
+    all.forEach(function (post) {
+      if (matches(post, words, "ch")) { byChannel[post.channel] = (byChannel[post.channel] || 0) + 1; forChannel++; }
+      if (matches(post, words, "y")) { byYear[post.year] = (byYear[post.year] || 0) + 1; forYear++; }
+    });
+    buttons($("channels"), "ch", channelNames, byChannel, forChannel);
+    buttons($("years"), "y", yearNames, byYear, forYear);
+
+    var filtered = state.q || state.ch || state.y;
+    $("result").textContent = "";
+    $("result").appendChild(el("strong", "", hits.length.toLocaleString("ko-KR") + "건"));
+    $("result").appendChild(document.createTextNode(filtered ? " · 전체 " + all.length.toLocaleString("ko-KR") + "건 중" : " · 전체"));
+
+    var list = $("list");
+    list.textContent = "";
+    $("status").hidden = hits.length > 0;
+    if (!hits.length) $("status").textContent = "조건에 맞는 글이 없습니다. 검색어를 줄이거나 초기화를 눌러 보세요.";
+
+    var visible = hits.slice(0, shown), yearBox = null, monthList = null, lastYear = null, lastMonth = null;
+    var yearTotals = {}, monthTotals = {};
+    hits.forEach(function (post) {
+      yearTotals[post.year] = (yearTotals[post.year] || 0) + 1;
+      monthTotals[post.ym] = (monthTotals[post.ym] || 0) + 1;
+    });
+    visible.forEach(function (post) {
+      if (post.year !== lastYear) {
+        yearBox = el("section", "year");
+        var h3 = el("h3", "", post.year === "미상" ? "날짜 미상" : post.year + "년");
+        h3.appendChild(el("span", "n", yearTotals[post.year] + "건"));
+        yearBox.appendChild(h3);
+        list.appendChild(yearBox);
+        lastYear = post.year; lastMonth = null;
+      }
+      if (post.ym !== lastMonth) {
+        var monthBox = el("div", "month");
+        if (post.year !== "미상") {
+          var h4 = el("h4", "", Number(post.ym.slice(5)) + "월");
+          h4.appendChild(el("span", "n", monthTotals[post.ym] + "건"));
+          monthBox.appendChild(h4);
+        }
+        monthList = el("ul", "items");
+        monthBox.appendChild(monthList);
+        yearBox.appendChild(monthBox);
+        lastMonth = post.ym;
+      }
+      var item = el("li", "item"), head = el("div", "head");
+      var chip = el("span", "ch", post.channel);
+      chip.style.setProperty("--chip", COLORS[post.channel] || "#0B3D91");
+      head.appendChild(chip);
+      if (post.date) { var time = el("time", "", post.date.replace(/-/g, ".")); time.dateTime = post.date; head.appendChild(time); }
+      item.appendChild(head);
+      var title = el("a", "title");
+      title.href = post.href; title.target = "_blank"; title.rel = "noopener";
+      highlight(title, post.title, words);
+      item.appendChild(title);
+      var text = excerpt(post.summary, words);
+      if (text) { var p = el("p"); highlight(p, text, words); item.appendChild(p); }
+      monthList.appendChild(item);
+    });
+
+    $("more").hidden = hits.length <= shown;
+    if (hits.length > shown) $("more").textContent = "이전 글 더 보기 ↓ (" + (hits.length - shown).toLocaleString("ko-KR") + "건 남음)";
+  }
+
+  // 조건을 주소에 남겨, 찾은 화면을 그대로 다시 열거나 공유할 수 있게 합니다.
+  function sync() {
+    var params = new URLSearchParams();
+    if (state.q) params.set("q", state.q);
+    if (state.ch) params.set("ch", state.ch);
+    if (state.y) params.set("y", state.y);
+    var query = params.toString();
+    try { history.replaceState(null, "", location.pathname + (query ? "?" + query : "")); } catch (e) { /* 미리보기 등에서는 무시 */ }
+  }
+
+  var channelNames = [], yearNames = [];
+
+  function start(data) {
+    var posts = (data && Array.isArray(data.posts)) ? data.posts : [];
+    all = posts.map(function (raw) {
+      var date = /^\d{4}-\d{2}-\d{2}$/.test(raw.date || "") ? raw.date : "";
+      var title = String(raw.title || "제목 없음"), summary = String(raw.summary || ""), channel = String(raw.channel || "기타");
+      return {
+        title: title, summary: summary, channel: channel, date: date, href: safeUrl(raw.link),
+        sort: String(raw.published_at || date),
+        year: date ? date.slice(0, 4) : "미상", ym: date ? date.slice(0, 7) : "미상",
+        haystack: (title + " " + summary + " " + channel).toLowerCase()
+      };
+    }).filter(function (post) { return post.href; });
+    all.sort(function (a, b) { return a.sort < b.sort ? 1 : a.sort > b.sort ? -1 : 0; });
+
+    var seenChannel = {}, seenYear = {};
+    all.forEach(function (post) { seenChannel[post.channel] = (seenChannel[post.channel] || 0) + 1; seenYear[post.year] = 1; });
+    channelNames = Object.keys(seenChannel).sort(function (a, b) { return seenChannel[b] - seenChannel[a]; });
+    yearNames = Object.keys(seenYear).sort().reverse();
+
+    var params = new URLSearchParams(location.search);
+    state.q = (params.get("q") || "").slice(0, 80);
+    state.ch = seenChannel[params.get("ch")] ? params.get("ch") : "";
+    state.y = seenYear[params.get("y")] ? params.get("y") : "";
+    $("q").value = state.q;
+
+    var dated = all.filter(function (post) { return post.date; });
+    $("updated").textContent = data.updated ? "마지막 갱신 " + data.updated : "갱신 시각 확인 중";
+    $("lede").textContent = all.length
+      ? "지금까지 " + all.length.toLocaleString("ko-KR") + "건이 쌓였습니다" +
+        (dated.length ? " · " + dated[dated.length - 1].date.replace(/-/g, ".") + " ~ " + dated[0].date.replace(/-/g, ".") : "") + "."
+      : "아직 쌓인 글이 없습니다.";
+    render();
+  }
+
+  var timer = null;
+  $("q").addEventListener("input", function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { state.q = $("q").value.trim().slice(0, 80); shown = PAGE; sync(); render(); }, 120);
+  });
+  $("searchForm").addEventListener("submit", function (event) { event.preventDefault(); });
+  $("reset").addEventListener("click", function () {
+    state = { q: "", ch: "", y: "" }; shown = PAGE; $("q").value = ""; sync(); render(); $("q").focus();
+  });
+  $("more").addEventListener("click", function () { shown += PAGE; render(); });
+
+  fetch("./posts.json", { cache: "no-cache" })
+    .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+    .then(start)
+    .catch(function () {
+      $("updated").textContent = "불러오지 못함";
+      $("lede").textContent = "글 목록을 불러오지 못했습니다.";
+      $("status").hidden = false;
+      $("status").textContent = "잠시 뒤 새로고침해 주세요. 문제가 이어지면 posts.json 이 배포되었는지 확인이 필요합니다.";
+    });
+})();
+</script>
+</body>
+</html>

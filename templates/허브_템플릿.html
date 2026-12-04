@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./community.css?v=20260826">
   <link rel="stylesheet" href="./assets/blog-visitors.css?v=20261016-1">
-  <link rel="stylesheet" href="./assets/hub-home.css?v=20261017-booking">
+  <link rel="stylesheet" href="./assets/hub-home.css?v=20261203-archive">
 <link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
   <link rel="stylesheet" href="./assets/hub-white.css?v=20261118-footer">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -33,7 +33,7 @@
         <a class="brand" href="./" aria-label="STARGATE 블로그 홈"><span class="brand__mark" aria-hidden="true">✦</span><span>STARGATE</span><span class="brand__name">정동수의 블로그</span></a>
         <nav class="nav-pills" aria-label="주요 메뉴">
           <div class="nav-contact-links" role="group" aria-label="예약 및 상담"><a class="naver-booking-link" href="https://booking.naver.com/booking/6/bizes/1640996" target="_blank" rel="noopener">스타게이트 네이버 예약 ↗</a><a class="open-chat-link" href="https://open.kakao.com/o/gp59rISi" target="_blank" rel="noopener">스타게이트 오픈채팅방 ↗</a></div><a class="naver-cafe-link" href="https://cafe.naver.com/stargateedu" target="_blank" rel="noopener">스타게이트 에듀 네이버카페 ↗</a><a class="sms-console-link" href="https://stargate.stargate8225.workers.dev/sms/" target="_blank" rel="noopener">고객 문자 발송 ↗</a><a href="#latest">최신 글</a><a href="#categories">주제별 글</a><a href="#channels">채널</a><a href="https://dongsoojung.github.io/" target="_blank" rel="noopener">소개 ↗</a>
-          <details class="nav-more"><summary>더보기 <span aria-hidden="true">⌄</span></summary><div class="nav-more__menu"><a href="https://www.stargateedu.co.kr/">메인 포털 ↗</a><a href="./posts/">직접 쓴 글</a><a href="./math/">하루 한 문제</a><a href="./reading/">독서 기록</a><a href="#community">자유게시판</a></div></details>
+          <details class="nav-more"><summary>더보기 <span aria-hidden="true">⌄</span></summary><div class="nav-more__menu"><a href="https://www.stargateedu.co.kr/">메인 포털 ↗</a><a href="./archive/">전체 아카이브</a><a href="./posts/">직접 쓴 글</a><a href="./math/">하루 한 문제</a><a href="./reading/">독서 기록</a><a href="#community">자유게시판</a></div></details>
         </nav>
       </div>
       <div class="hero-main">
@@ -57,7 +57,7 @@
       </div>
       <p class="latest-intro">여러 채널의 새 글을 발행 시각순으로 모았습니다. <span>한국시간 기준</span></p>
       <div id="latest-list" class="latest-list" aria-live="polite">{% if posts %}{% for p in posts %}<article class="latest-item"><span class="channel-tag" style="--tag-color:{{p.color}};">{{p.icon}} {{p.channel}}</span><h3><a href="{{p.link}}" target="_blank" rel="noopener">{{p.title|e}}</a></h3><time{% if p.published_at %} datetime="{{p.published_at}}"{% endif %}>{{p.display_date}}{% if p.display_time %}<span class="latest-time"> · {{p.display_time}}</span>{% endif %}</time></article>{% endfor %}{% else %}<div class="empty">RSS 수집 중입니다. 다음 자동 갱신 이후 최신 글이 표시됩니다.</div>{% endif %}</div>
-      <div class="latest-more"><p id="latest-visible-status" role="status" aria-live="polite"></p><button id="latest-show-more" class="latest-show-more" type="button" aria-controls="latest-list" hidden>글 더 보기 <span aria-hidden="true">↓</span></button></div>
+      <div class="latest-more"><p id="latest-visible-status" role="status" aria-live="polite"></p><a class="latest-archive-link" href="./archive/">지난 글 전체 보기 · 연도별 아카이브 →</a><button id="latest-show-more" class="latest-show-more" type="button" aria-controls="latest-list" hidden>글 더 보기 <span aria-hidden="true">↓</span></button></div>
     </section>
     <section id="categories" aria-labelledby="categories-title"><div class="section-heading"><div><span class="section-kicker">TOPICS</span><h2 id="categories-title">주제로 찾아 읽기</h2></div></div><div class="categories"><a class="category-card" href="https://blog.naver.com/stargate8224" target="_blank" rel="noopener"><strong>🏠 부동산·경제</strong><span>아파트 시황, 금리, 거시경제</span></a><a class="category-card" href="https://blog.naver.com/stargate8225" target="_blank" rel="noopener"><strong>🧮 수학·AI</strong><span>KOI, 서술형 AI, 학습·연구</span></a><a class="category-card" href="https://dongsoo.tistory.com/" target="_blank" rel="noopener"><strong>📊 정치·데이터</strong><span>정치 이슈, 지표, 사회 통계</span></a><a class="category-card" href="https://www.stargateedu.co.kr/research/" target="_blank" rel="noopener"><strong>🏙️ 도시·연구</strong><span>스마트도시, 공간계량, 인구</span></a><a class="category-card" href="./reading/"><strong>📚 출판·서평</strong><span>책 추천, 독후감, 출판 기록</span></a></div></section>
     <section id="channels" aria-labelledby="channels-title">
