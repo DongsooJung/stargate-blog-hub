@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-06T21:30:49+09:00",
+  "generatedAt": "2026-12-07T05:52:04+09:00",
   "hub": {
     "url": "https://blog.stargateedu.co.kr/",
     "generator": "stargate-blog-hub · 2026-12-04 16:53 KST",
     "proposalBaseline": "2026-10-24 06:04 KST"
   },
   "visitors": {
-    "date": "2026-12-06",
-    "today": 4,
+    "date": "2026-12-07",
+    "today": 0,
     "total": 45,
     "source": "firebase",
     "endpoint": "https://stargate.stargate8225.workers.dev/api/blog-visitors",
