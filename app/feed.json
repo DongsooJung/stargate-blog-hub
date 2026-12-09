@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T00:50:52+09:00",
+  "generatedAt": "2026-12-09T11:04:30+09:00",
   "hub": {
     "url": "https://blog.stargateedu.co.kr/",
     "generator": "stargate-blog-hub · 2026-12-08 00:12 KST",
@@ -7,8 +7,8 @@
   },
   "visitors": {
     "date": "2026-12-09",
-    "today": 0,
-    "total": 47,
+    "today": 1,
+    "total": 48,
     "source": "firebase",
     "endpoint": "https://stargate.stargate8225.workers.dev/api/blog-visitors",
     "note": "같은 브라우저 하루 1회. 누적은 일별 방문 합계. 실시간 조회는 blog.stargateedu.co.kr 출처만 허용됩니다."
