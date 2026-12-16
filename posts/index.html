@@ -92,6 +92,19 @@
         border-radius:10px;padding:12px 14px;margin:12px 0}
   .post .body figure{margin:14px 0} .post .body figure img{max-width:100%;border-radius:10px}
   .post .body figcaption{font-size:.8rem;color:#888;margin-top:6px;text-align:center}
+  .pinned{background:#fff;border:1px solid #0B3D91;border-left-width:4px;border-radius:14px;
+          padding:20px 22px;margin-bottom:22px}
+  .pinned .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .pinned .ch{font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:10px;color:#0B3D91;
+             border:1px solid rgba(11,61,145,.4);background:rgba(11,61,145,.1)}
+  .pinned .date{font-size:.78rem;color:#888}
+  .pinned h3{font-size:1.1rem;font-weight:700;line-height:1.45;margin-bottom:8px;letter-spacing:-.02em}
+  .pinned h3 a{color:#1A1A1A;text-decoration:none}
+  .pinned h3 a:hover{color:#0B3D91}
+  .pinned .summary{font-size:.94rem;color:#444}
+  .pinned .actions{margin-top:12px}
+  .pinned .actions a{font:600 .88rem inherit;color:#0B3D91;text-decoration:none;
+        border-bottom:1.5px solid #0B3D91;padding-bottom:1px}
   .feed-status{padding:22px;text-align:center;color:#888;font-size:.86rem;
                background:#fff;border:1px dashed #C5CDE0;border-radius:10px}
   #sentinel{height:1px}
@@ -136,6 +149,16 @@
     </div>
   </div>
   <p class="lede">노션에서 발행하면 이곳에 자동으로 올라옵니다. 카드를 펼치면 본문 전체를 여기서 읽을 수 있습니다.</p>
+
+  <article class="pinned">
+    <div class="head">
+      <span class="ch">📌 사용 후기</span>
+      <span class="date">2026-12-16</span>
+    </div>
+    <h3><a href="/posts/pickle-invite/">[사용후기] 내 피클 나만의 AI 에이전트, 피클(Pickle) 초대해요</a></h3>
+    <p class="summary">AI 비서 피클(Pickle)을 2주 넘게 쓰며 메일 정리, 일정 관리, 쇼핑몰 반복 업무, 문서 작업을 맡겨 본 기록. 초대 링크도 함께 정리했습니다.</p>
+    <div class="actions"><a href="/posts/pickle-invite/">글 읽기 →</a></div>
+  </article>
 
   <div class="filters" id="filters" role="group" aria-label="카테고리 필터">
     <button class="active" data-cat="">전체</button>

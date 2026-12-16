@@ -21,6 +21,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://blog.stargateedu.co.kr/posts/pickle-invite/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://blog.stargateedu.co.kr/</loc>
     <lastmod>2026-10-30</lastmod>
     <priority>1.0</priority>
