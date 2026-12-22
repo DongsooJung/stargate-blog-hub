@@ -34,6 +34,21 @@ class ReaderFeedTests(unittest.TestCase):
             reader.keep_previous_generated_at(missing, Path(folder) / "none.json")
             self.assertEqual(missing["generatedAt"], "2026-11-15T20:37:00+09:00")
 
+    def test_parse_hub_accepts_any_count_and_drops_old_invite_codes(self):
+        def item(i, title=None):
+            return (
+                '<article class="latest-item"><span class="channel-tag">x</span>'
+                f'<h3><a href="https://dongsoo.tistory.com/{i}" target="_blank" rel="noopener">{title or f"글 {i}"}</a></h3>'
+                f'<time datetime="2026-12-{i:02d}T10:00:00+09:00">2026.12.{i:02d}</time></article>'
+            )
+        html = '<meta name="generator" content="stargate-blog-hub · 2026-12-22 07:36 KST">' + "".join(item(i) for i in range(1, 20))
+        html += item(20, "[공유] 피클 초대 https://pickle.com/i/F3R5JJGKH8Q6")
+        generator, home = reader.parse_hub(html)
+        self.assertEqual(generator, "stargate-blog-hub · 2026-12-22 07:36 KST")
+        self.assertEqual(len(home), 19)
+        self.assertTrue(all("F3R5JJGKH8Q6" not in post["title"] for post in home))
+        self.assertEqual(reader.replace_old_invite_codes("a 6B6KHXZWTCLY b"), "a VTLHPHV3JT5S b")
+
 
 if __name__ == "__main__":
     unittest.main()

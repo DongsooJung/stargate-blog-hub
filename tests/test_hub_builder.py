@@ -70,9 +70,43 @@ class HubBuilderTests(unittest.TestCase):
         self.assertEqual(html.count('class="channel"'), 8)
         self.assertIn('href="https://jds0688.blogspot.com/"', html)
         self.assertEqual(html.count('id="blog-visitor-counter"'), 1)
-        self.assertLess(html.index('id="latest"'), html.index('id="categories"'))
+        # 스타게이트에듀 구조: 주제별 허브 → 가이드 → 주제 → 채널 → 노션 → 외부 채널 최신 글
+        self.assertLess(html.index('id="topics-hub"'), html.index('id="guides"'))
+        self.assertLess(html.index('id="guides"'), html.index('id="categories"'))
         self.assertLess(html.index('id="categories"'), html.index('id="channels"'))
         self.assertLess(html.index('id="channels"'), html.index('id="notion-blog"'))
+        self.assertLess(html.index('id="notion-blog"'), html.index('id="latest"'))
+        self.assertIn('id="stargate"', html)
+        for prefix in ("/posts/info-naesin-guide-2026/", "/posts/gyeonggi-science-sw-ai-guide/", "/posts/koi-beginner-roadmap/", "/posts/one-person-company-5-ai-assistants/"):
+            self.assertIn(prefix, html)
+        self.assertIn("VTLHPHV3JT5S", html)
+        self.assertNotIn("F3R5JJGKH8Q6", html)
+        self.assertNotIn("6B6KHXZWTCLY", html)
+
+    def test_old_pickle_invite_codes_are_excluded_and_replaced(self):
+        entries = [
+            {"title": "[공유] 피클에 초대해요 https://pickle.com/i/F3R5JJGKH8Q6", "link": "https://blog.naver.com/stargate8224/1", "published": "2026-12-12T18:34:32+09:00", "summary": "old"},
+            {"title": "정상 글", "link": "https://blog.naver.com/stargate8224/2", "published": "2026-12-13T10:00:00+09:00", "summary": "초대장 https://pickle.com/i/6B6KHXZWTCLY"},
+        ]
+        parsed = feedparser.FeedParserDict(entries=entries, bozo=False)
+        with patch.object(hub.feedparser, "parse", return_value=parsed):
+            posts = hub.fetch_feed("test", {"url":"https://example.com/rss", "icon":"x", "color":"#000"})
+        self.assertEqual([p["link"] for p in posts], ["https://blog.naver.com/stargate8224/2"])
+        # 본문 발췌의 구 코드는 현행 코드로 바꿔 보관한다.
+        self.assertIn("VTLHPHV3JT5S", posts[0]["summary"])
+        self.assertNotIn("6B6KHXZWTCLY", posts[0]["summary"])
+        # 템플릿에 구 코드가 들어온 경우에도 렌더링에서 빠진다.
+        leak = {**posts[0], "title": "옛 초대장 https://pickle.com/i/F3R5JJGKH8Q6"}
+        self.assertNotIn("F3R5JJGKH8Q6", hub.render([leak, posts[0]]))
+        # 아카이브에 남은 구 코드는 현행 코드로 바꾼다.
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "posts.json"
+            archive.write_text(json.dumps({"posts": [{"title": "옛 글 F3R5JJGKH8Q6", "link": "https://example.com/old", "summary": "6B6KHXZWTCLY", "published_at": "2026-12-11T10:00:00+09:00"}]}, ensure_ascii=False), encoding="utf-8")
+            hub.update_archive([], archive, today="2026-12-22")
+            cleaned = archive.read_text(encoding="utf-8")
+            self.assertNotIn("F3R5JJGKH8Q6", cleaned)
+            self.assertNotIn("6B6KHXZWTCLY", cleaned)
+            self.assertIn("VTLHPHV3JT5S", cleaned)
 
     def test_total_collection_failure_does_not_replace_existing_homepage(self):
         with tempfile.TemporaryDirectory() as folder:

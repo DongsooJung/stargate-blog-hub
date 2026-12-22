@@ -2,122 +2,142 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://blog.stargateedu.co.kr/app/</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/archive/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/career-profile.html</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/career-trends/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://blog.stargateedu.co.kr/posts/pickle-invite/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://blog.stargateedu.co.kr/posts/pickle-review-dec/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://blog.stargateedu.co.kr/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/math/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/math/problems/bull-01/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/math/problems/bull-02/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/math/problems/bull-03/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/math/problems/bull-04/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/math/problems/bull-05/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/math/problems/skku-m1-01/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/math/problems/skku-m1-02/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/math/problems/skku-m1-03/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/math/problems/skku-m2-01/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/math/problems/skku-m2-02/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/math/problems/skku-m2-03/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/math/problems/skku-m3-01/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/math/problems/skku-m3-02/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/math/problems/skku-m3-03/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://blog.stargateedu.co.kr/posts/gyeonggi-science-sw-ai-guide/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://blog.stargateedu.co.kr/posts/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.stargateedu.co.kr/posts/info-naesin-guide-2026/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.stargateedu.co.kr/posts/koi-beginner-roadmap/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.stargateedu.co.kr/posts/one-person-company-5-ai-assistants/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.stargateedu.co.kr/posts/pickle-invite/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.stargateedu.co.kr/posts/pickle-review-dec/</loc>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://blog.stargateedu.co.kr/reading/</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

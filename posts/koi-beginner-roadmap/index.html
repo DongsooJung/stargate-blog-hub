@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOI 정보올림피아드 입문 로드맵: C++와 Python 선택, 알고리즘 공부 순서 | 스타게이트에듀</title>
+<meta name="description" content="2026년 한국정보올림피아드(KOI)는 1차 5월 10일, 2차 7월 18일 온라인으로 열립니다. 1차 사고력 20~25문항과 실기 3문항, 2차 실기 4문항 구성을 기준으로 C++와 Python 선택 기준과 입문부터 2차 대회까지 단계별 알고리즘 공부 순서를 정리했습니다.">
+<meta name="keywords" content="정보올림피아드, KOI, 한국정보올림피아드, KOI 일정, KOI 1차, KOI 2차, C++ Python 선택, 알고리즘 공부 순서, 자료구조, 오일러OJ, KOI 기출">
+<meta name="author" content="정동수">
+<meta property="og:title" content="KOI 정보올림피아드 입문 로드맵: C++와 Python 선택, 알고리즘 공부 순서">
+<meta property="og:description" content="2026년 KOI 일정과 문제 구성, C++와 Python 선택 기준, 입문부터 2차 대회까지 단계별 공부 순서를 정리했습니다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blog.stargateedu.co.kr/posts/koi-beginner-roadmap/">
+<meta property="og:site_name" content="스타게이트에듀 블로그">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-22">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://blog.stargateedu.co.kr/posts/koi-beginner-roadmap/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "KOI 정보올림피아드 입문 로드맵: C++와 Python 선택, 알고리즘 공부 순서",
+  "description": "2026년 KOI 일정과 1차·2차 문제 구성, C++와 Python 선택 기준, 입문부터 2차 대회까지 단계별 알고리즘 공부 순서를 정리한 글.",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "inLanguage": "ko",
+  "author": {"@type": "Person", "name": "정동수", "url": "https://blog.stargateedu.co.kr/"},
+  "publisher": {"@type": "Organization", "name": "주식회사 별의문", "alternateName": "스타게이트에듀", "url": "https://www.stargateedu.co.kr/"},
+  "mainEntityOfPage": "https://blog.stargateedu.co.kr/posts/koi-beginner-roadmap/",
+  "articleSection": "정보올림피아드·KOI",
+  "keywords": ["정보올림피아드", "KOI", "C++", "Python", "알고리즘 공부 순서"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "스타게이트에듀 블로그", "item": "https://blog.stargateedu.co.kr/"},
+    {"@type": "ListItem", "position": 2, "name": "직접 쓴 글", "item": "https://blog.stargateedu.co.kr/posts/"},
+    {"@type": "ListItem", "position": 3, "name": "KOI 정보올림피아드 입문 로드맵", "item": "https://blog.stargateedu.co.kr/posts/koi-beginner-roadmap/"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "KOI는 몇 살부터 나갈 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "초·중·고등학교 재학생이나 이에 준하는 학생이 출전할 수 있습니다. 2026년 대회 기준 초등부는 2014~2019년생, 중등부는 2011~2013년생, 고등부는 2008~2010년생입니다."}},
+    {"@type": "Question", "name": "Python으로 KOI 2차까지 갈 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "1차 대회는 PyPy3로 응시할 수 있습니다. 다만 2차 대회에서는 C++20 이외의 언어로 모든 문제를 풀 수 있다는 보장이 없으므로 C++을 준비하는 편이 안전합니다."}},
+    {"@type": "Question", "name": "KOI 1차 대회는 몇 문제인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 기준으로 1교시 사고력 문제 20~25문항(80분, 200점)과 2교시 실기 3문항(100분, 400점)입니다."}},
+    {"@type": "Question", "name": "KOI 2차 대회는 다시 접수해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 1차 대회 동상 이상 수상자에게 2차 대회 응시 자격이 생기고, 2차 대회는 별도로 접수해야 합니다."}}
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+       background:#fff;color:#1A1A1A;line-height:1.78;-webkit-text-size-adjust:100%}
+  a{color:#0B3D91}
+  .skip-link{position:absolute;left:-9999px;top:0;background:#0B3D91;color:#fff;padding:10px 16px;z-index:50}
+  .skip-link:focus{left:8px;top:8px}
+  header.top{border-bottom:1px solid #E5E9F0;background:#fff}
+  .top-inner{max-width:760px;margin:0 auto;padding:16px 20px;display:flex;flex-wrap:wrap;
+             align-items:center;justify-content:space-between;gap:10px}
+  .top-inner .brand{font-weight:800;color:#0B3D91;letter-spacing:-.02em;text-decoration:none;font-size:1rem}
+  .top-inner nav a{color:#444;text-decoration:none;font-size:.88rem;margin-left:14px}
+  .top-inner nav a:hover{color:#0B3D91}
+  main{max-width:760px;margin:0 auto;padding:36px 20px 24px}
+  .crumbs{font-size:.8rem;color:#6C757D;margin-bottom:16px}
+  .crumbs a{color:#0B3D91;text-decoration:none}
+  .crumbs a:hover{text-decoration:underline}
+  .meta-top{font-size:.82rem;color:#6C757D;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .meta-top .tag{background:#EEF2F9;color:#1E5BC6;border-radius:10px;padding:3px 10px;font-weight:600}
+  h1{font-size:2rem;line-height:1.35;letter-spacing:-.03em;margin-bottom:18px;font-weight:800}
+  .lede{font-size:1.05rem;color:#333;margin-bottom:26px}
+  h2{font-size:1.28rem;color:#0B3D91;letter-spacing:-.02em;margin:38px 0 12px;font-weight:700}
+  h3{font-size:1.05rem;color:#1A1A1A;margin:24px 0 8px;font-weight:700}
+  p{margin:0 0 14px;font-size:1rem;color:#242424}
+  ul,ol{margin:0 0 16px 22px}
+  li{margin:5px 0;font-size:1rem;color:#242424}
+  blockquote{border-left:3px solid #1E5BC6;background:#F7F9FC;padding:16px 18px;margin:22px 0;
+             border-radius:0 8px 8px 0;color:#22314C;font-size:1rem}
+  blockquote p{margin:0 0 8px;color:#22314C}
+  blockquote p:last-child{margin-bottom:0}
+  .table-wrap{overflow-x:auto;margin:18px 0 22px}
+  table{width:100%;border-collapse:collapse;font-size:.94rem;background:#fff}
+  th,td{border:1px solid #E5E9F0;padding:10px 12px;text-align:left;vertical-align:top;line-height:1.65}
+  th{background:#F7F9FC;color:#16253E;font-weight:700;white-space:nowrap}
+  .faq h3{font-size:1.02rem;margin:20px 0 6px}
+  .faq p{margin:0 0 10px}
+  .consult{border:1px solid #E5E9F0;border-radius:12px;padding:20px 22px;margin:28px 0;background:#FCFDFE}
+  .consult h2{margin:0 0 8px;font-size:1.05rem}
+  .consult p{margin:0 0 8px}
+  .consult p:last-child{margin-bottom:0}
+  .cta{display:inline-block;background:#0B3D91;color:#fff;text-decoration:none;font-weight:700;
+       padding:12px 22px;border-radius:24px;margin-top:6px;font-size:.98rem}
+  .cta:hover{background:#1E5BC6}
+  .note{font-size:.88rem;color:#6C757D;margin-top:10px}
+  .sources{font-size:.88rem;color:#4b5563;margin:8px 0 0 20px}
+  .sources li{margin:5px 0;font-size:.88rem;word-break:break-all}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 8px}
+  .tags span{font-size:.82rem;color:#1E5BC6;background:#EEF2F9;border-radius:10px;padding:4px 11px}
+  .more{border-top:1px solid #E5E9F0;margin-top:34px;padding-top:20px}
+  .more h2{margin-top:0;font-size:1.05rem}
+  .more ul{margin-left:20px}
+  .more li{font-size:.94rem}
+  footer{border-top:1px solid #E5E9F0;margin-top:20px;background:#fff}
+  .foot-inner{max-width:760px;margin:0 auto;padding:22px 20px 44px;color:#6C757D;font-size:.84rem}
+  .foot-inner a{color:#0B3D91;text-decoration:none}
+  @media (max-width:640px){ h1{font-size:1.62rem} main{padding-top:26px} }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="/">스타게이트에듀 블로그</a>
+    <nav aria-label="주요 메뉴">
+      <a href="/#topics-hub">주제별 허브</a>
+      <a href="/posts/">직접 쓴 글</a>
+      <a href="/#latest">외부 채널 글</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="위치 경로"><a href="/">홈</a> › <a href="/posts/">직접 쓴 글</a> › <span>KOI 입문 로드맵</span></nav>
+
+  <div class="meta-top">
+    <span class="tag">정보올림피아드·KOI</span>
+    <span>2026년 12월 22일 발행</span>
+    <span>· 정동수</span>
+  </div>
+
+  <h1>KOI 정보올림피아드 입문 로드맵</h1>
+
+  <p class="lede">한국정보올림피아드(KOI)는 1차 대회와 2차 대회를 모두 온라인으로 연다. 1차는 사고력 문제와 실기 문제를 함께 보고, 2차는 실기 문제만 본다. 처음 시작하는 학생이 무엇부터 준비하면 되는지 2026년 대회 기준으로 정리했다.</p>
+
+  <h2>2026년 KOI 일정과 진출 기준</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>구분</th><th>일정</th><th>방식</th></tr></thead>
+    <tbody>
+      <tr><td>1차 대회</td><td>5월 10일</td><td>온라인</td></tr>
+      <tr><td>1차 최종 결과 발표</td><td>5월 26일</td><td>-</td></tr>
+      <tr><td>2차 대회</td><td>7월 18일</td><td>온라인</td></tr>
+      <tr><td>2차 최종 결과 발표</td><td>8월 4일</td><td>-</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>1차 대회에서 동상 이상을 받으면 2차 대회에 나갈 수 있다. 초·중등부는 전국부문이나 지역부문에서 동상 이상을 받아야 하고, 고등부는 전체응시자부문이나 일반고부문에서 동상 이상을 받아야 한다. 사회통합 대상자, 비수도권 학생, 여학생은 동상 이상 수상자가 적으면 장려상 수상자도 우대받을 수 있다. 2차 대회는 별도로 접수해야 한다.</p>
+  <p>참가 부문은 2026년 대회 기준 출생연도로 나뉜다. 초등부는 2014~2019년생, 중등부는 2011~2013년생, 고등부는 2008~2010년생이다.</p>
+
+  <h2>1차 대회는 무엇을 보나</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>교시</th><th>내용</th><th>문항·시간·배점</th></tr></thead>
+    <tbody>
+      <tr><td>1교시</td><td>사고력 문제, 비버챌린지 인터랙티브 유형</td><td>20~25문항, 80분, 200점</td></tr>
+      <tr><td>2교시</td><td>실기 문제</td><td>3문항, 100분, 400점(1번 100점, 2·3번 각 150점)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>실기 문제는 브라우저에서 코드를 작성해 제출한다. 제출하면 바로 채점되고, 여러 번 다시 낼 수 있으며 부분 점수가 있다. 사용할 수 있는 언어는 C11, C++20, PyPy3, Java 21이다.</p>
+  <p>2차 대회는 실기 4문제가 나오고 문제마다 100점이다. 부분문제가 있다. 2차 대회에서는 C++20 이외의 언어로 모든 문제를 풀 수 있다는 보장이 없다. 1차와 마찬가지로 브라우저 안에서만 응시하고 다른 프로그램은 쓸 수 없다.</p>
+
+  <h2>C++와 Python 중 무엇으로 시작할까</h2>
+  <p>KOI 규정상 1차 대회는 C, C++, Python(PyPy3), Java를 모두 쓸 수 있다. 2차 대회는 C++20을 쓰는 것이 안전하다. 두 언어의 차이는 이렇다.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>기준</th><th>Python</th><th>C++</th></tr></thead>
+    <tbody>
+      <tr><td>문법 진입</td><td>짧고 읽기 쉬워 처음 배우기 좋다.</td><td>자료형과 컴파일 과정을 함께 배운다.</td></tr>
+      <tr><td>1차 1교시</td><td>사고력 문제 풀이에 집중하기 좋다.</td><td>사고력 문제 풀이에 집중하기 좋다.</td></tr>
+      <tr><td>속도</td><td>시간 제한이 엄격한 문제에서 느릴 수 있다.</td><td>빠르고 메모리 제어가 쉽다.</td></tr>
+      <tr><td>2차 대회</td><td>모든 문제 해결이 보장되지 않는다.</td><td>C++20을 쓸 수 있다.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>선택 기준은 목표 시점이다. 초등 고학년이나 중학교 1학년 입문 단계에서 코딩이 처음이라면 Python으로 문법과 사고력을 먼저 쌓을 수 있다. 중학교 2~3학년부터 KOI 2차 대회를 목표로 한다면 C++로 옮겨 자료구조와 알고리즘을 직접 구현하는 연습을 해야 한다. 처음부터 C++로 시작해도 괜찮다. 어느 쪽이든 기초 문법 교재 한 권을 끝까지 따라가는 것이 먼저다.</p>
+
+  <h2>단계별 공부 순서</h2>
+  <h3>1단계: 프로그래밍 기초</h3>
+  <ul>
+    <li>입출력, 변수와 자료형, 조건문, 반복문, 배열, 함수, 문자열</li>
+    <li>정렬과 탐색을 직접 구현</li>
+    <li>1차 1교시 사고력 문제로 문제를 읽고 규칙을 찾는 연습</li>
+  </ul>
+  <h3>2단계: 기초 자료구조와 그래프 탐색</h3>
+  <ul>
+    <li>스택, 큐, 덱, 해시</li>
+    <li>누적 합, 이분 탐색, 투 포인터</li>
+    <li>재귀와 완전 탐색</li>
+    <li>BFS, DFS, 트리</li>
+  </ul>
+  <h3>3단계: 주요 알고리즘</h3>
+  <ul>
+    <li>그리디</li>
+    <li>동적 계획법(DP)</li>
+    <li>최단 경로(다익스트라, 플로이드 워셜)</li>
+    <li>최소 신장 트리, 유니온 파인드</li>
+    <li>위상 정렬, 분할 정복, 백트래킹</li>
+  </ul>
+  <h3>4단계: 심화</h3>
+  <ul>
+    <li>세그먼트 트리, 최소 공통 조상(LCA)</li>
+    <li>KMP 등 문자열 알고리즘</li>
+    <li>기하 기초</li>
+    <li>2차 대회 기출 4문제를 시간 안에 푸는 연습</li>
+  </ul>
+  <p>단계는 앞에서부터 차례로 끝내는 코스가 아니다. 문제를 풀다가 막히면 부족한 단계로 돌아가 다시 채운다. 한 알고리즘을 설명할 수 있을 만큼 풀고 다음 단계로 가는 편이 낫다.</p>
+
+  <h2>무료로 쓸 수 있는 연습 도구</h2>
+  <ul>
+    <li><a href="https://euleroj.io/" target="_blank" rel="noopener">오일러OJ</a>: 12,400개 이상의 문제를 STONE부터 PLATINUM까지 6단계로 나눠 두었다. C, C++, Python을 포함한 9개 언어를 지원한다. 회원가입만 하면 문제 풀이와 채점, 랭킹을 무료로 쓸 수 있다. 알고리즘 분류, 출처, 난이도, 해설 제공 여부로 문제를 골라 풀 수 있고 정기 대회도 열린다.</li>
+    <li><a href="https://koi.or.kr/" target="_blank" rel="noopener">KOI 공식 홈페이지</a>: 2차 대회 문제, 해설, 모범 코드, 테스트 데이터를 공개한다. 1차 대회 예시 문항도 확인할 수 있다.</li>
+    <li><a href="https://digital.stargateedu.co.kr/koi-100-algorithms.html">KOI 100개 핵심 알고리즘 가이드</a>: KOI 학습 순서를 8개 파트, 100개 알고리즘으로 정리한 전자책이다. 알고리즘마다 C++17 구현이 들어 있다.</li>
+    <li><a href="https://digital.stargateedu.co.kr/koi-intro-course.html">KOI 입문 강의 · C++ 기초</a>: 첫 줄의 코드부터 첫 KOI 문제에 쓰이는 기초 알고리즘까지 다루는 온라인 강의다.</li>
+  </ul>
+
+  <h2>연간 일정 예시</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>시기</th><th>할 일</th></tr></thead>
+    <tbody>
+      <tr><td>12~2월</td><td>기초 문법과 1단계 문제 풀이</td></tr>
+      <tr><td>3~4월</td><td>2단계 자료구조와 그래프 탐색, 1차 기출 풀이</td></tr>
+      <tr><td>5월</td><td>1차 대회 응시</td></tr>
+      <tr><td>6~7월</td><td>3단계 알고리즘, 2차 기출 4문제를 시간을 재고 풀기</td></tr>
+      <tr><td>8월 이후</td><td>4단계 심화와 다음 학년도 준비</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">KOI 일정과 출제 범위는 해마다 달라질 수 있습니다. 접수 전에 KOI 공식 홈페이지의 해당 연도 안내를 확인해야 합니다.</p>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <h3>Q. KOI는 몇 살부터 나갈 수 있나요?</h3>
+    <p>초·중·고등학교 재학생이나 이에 준하는 학생이 출전할 수 있습니다. 2026년 대회 기준 초등부는 2014~2019년생, 중등부는 2011~2013년생, 고등부는 2008~2010년생입니다.</p>
+    <h3>Q. Python으로 KOI 2차까지 갈 수 있나요?</h3>
+    <p>1차 대회는 PyPy3로 응시할 수 있습니다. 다만 2차 대회에서는 C++20 이외의 언어로 모든 문제를 풀 수 있다는 보장이 없으므로 C++을 준비하는 편이 안전합니다.</p>
+    <h3>Q. KOI 1차 대회는 몇 문제인가요?</h3>
+    <p>2026년 기준으로 1교시 사고력 문제 20~25문항(80분, 200점)과 2교시 실기 3문항(100분, 400점)입니다.</p>
+    <h3>Q. KOI 2차 대회는 다시 접수해야 하나요?</h3>
+    <p>네. 1차 대회 동상 이상 수상자에게 2차 대회 응시 자격이 생기고, 2차 대회는 별도로 접수해야 합니다.</p>
+  </div>
+
+  <h2>확인한 공식 자료</h2>
+  <ul class="sources">
+    <li><a href="https://koi.or.kr/notice/2026/03/16/2026-koi-schedule-announcement" target="_blank" rel="noopener">한국정보올림피아드: 2026년도 개최 일정 안내</a></li>
+    <li><a href="https://koi.or.kr/koi/2026/1/contestant-guide/" target="_blank" rel="noopener">한국정보올림피아드: 2026년도 1차 대회 안내사항</a></li>
+    <li><a href="https://koi.or.kr/koi/2026/2/contestant-guide/" target="_blank" rel="noopener">한국정보올림피아드: 2026년도 2차 대회 안내사항</a></li>
+    <li><a href="https://euleroj.io/" target="_blank" rel="noopener">오일러OJ (온라인 저지)</a></li>
+  </ul>
+
+  <div class="consult">
+    <h2>상담과 문의</h2>
+    <p>KOI 입문 과정과 문제 풀이 방향이 궁금하면 스타게이트에듀에서 상담을 받아 보세요. KOI·알고리즘 문제풀이와 1:1 멘토링을 운영합니다.</p>
+    <p>대표전화 <a href="tel:070-8027-8225">070-8027-8225</a> · <a href="https://www.stargateedu.co.kr/inquiry/">1:1 문의 게시판</a> · <a href="https://www.stargateedu.co.kr/callback/">전화 상담 신청</a> · <a href="https://www.stargateedu.co.kr/koi-coach/">KOI·알고리즘 문제풀이</a></p>
+    <a class="cta" href="https://www.stargateedu.co.kr/inquiry/">스타게이트에듀에 문의하기</a>
+  </div>
+
+  <div class="tags">
+    <span>#정보올림피아드</span><span>#KOI</span><span>#C++</span><span>#Python</span><span>#알고리즘공부순서</span>
+  </div>
+
+  <div class="more">
+    <h2>함께 보기</h2>
+    <ul>
+      <li><a href="/posts/gyeonggi-science-sw-ai-guide/">경기과학고 SW-AI 추천관찰전형 준비 가이드</a></li>
+      <li><a href="/posts/info-naesin-guide-2026/">2022 개정 교육과정 중·고등 정보 내신과 수행평가 정리</a></li>
+      <li><a href="/posts/one-person-company-5-ai-assistants/">1인 법인이 AI 비서 5명과 업무를 나누는 실제 방법</a></li>
+      <li><a href="/math/">STARGATE MATH 하루 한 문제</a></li>
+      <li><a href="/posts/">직접 쓴 글 전체 보기</a></li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <p>© 2026 Stargate Corporation · 주식회사 별의문 · 대표전화 <a href="tel:070-8027-8225">070-8027-8225</a> · <a href="https://www.stargateedu.co.kr/">stargateedu.co.kr</a></p>
+  </div>
+</footer>
+</body>
+</html>

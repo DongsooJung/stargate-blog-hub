@@ -90,6 +90,20 @@ SUMMARY_LIMIT = 2000  # 아카이브에 보관하는 본문 발췌 최대 글자
 # 기존 index.html의 수집 시각(템플릿 <meta name="generator">)을 읽어 내용 변경 여부를 판정합니다.
 UPDATED_RE    = re.compile(r'<meta name="generator" content="stargate-blog-hub · ([^"]+)">')
 
+# 폐기된 피클 초대 코드. 외부 채널 제목·본문에 남아 있어도 홈 목록과 아카이브,
+# 읽기 앱 피드에 그대로 노출되지 않도록 막습니다. 현행 코드는 VTLHPHV3JT5S 입니다.
+OLD_INVITE_CODES    = ("F3R5JJGKH8Q6", "6B6KHXZWTCLY")
+CURRENT_INVITE_CODE = "VTLHPHV3JT5S"
+OLD_INVITE_RE       = re.compile("|".join(OLD_INVITE_CODES))
+
+
+def has_old_invite_code(text: str) -> bool:
+    return bool(text) and OLD_INVITE_RE.search(text) is not None
+
+
+def replace_old_invite_codes(text: str) -> str:
+    return OLD_INVITE_RE.sub(CURRENT_INVITE_CODE, text or "")
+
 
 # ───────────────────────────────────────────────────────────────────
 # 로깅 (GitHub Actions group 형식)
@@ -238,6 +252,11 @@ def fetch_feed(channel: str, meta: dict, limit: int | None = None) -> list[dict]
         if not link or article_key(link) in seen:
             continue
         seen.add(article_key(link))
+        summary = clean_summary(entry)
+        if has_old_invite_code(" ".join((title, link))):
+            log("NOTICE", f"{channel}: 구 피클 초대 코드가 들어간 글 제외 — {link}")
+            continue
+        summary = replace_old_invite_codes(summary)
         stamp = parse_timestamp(entry)
         posts.append({
             "channel": channel,
@@ -250,7 +269,7 @@ def fetch_feed(channel: str, meta: dict, limit: int | None = None) -> list[dict]
             "display_date": stamp.strftime("%Y.%m.%d") if stamp else "날짜 확인 중",
             "display_time": stamp.strftime("%H:%M") if stamp else "",
             "sort_key": stamp.timestamp() if stamp else 0,
-            "summary": clean_summary(entry),
+            "summary": summary,
         })
         if limit and len(posts) >= limit:
             break
@@ -297,6 +316,7 @@ def update_archive(posts: list[dict], path: Path | None = None, today: str | Non
             return 0
 
     by_key = {article_key(item["link"]): item for item in existing if isinstance(item, dict) and item.get("link")}
+    original_snapshot = json.dumps(existing, ensure_ascii=False, sort_keys=True)
     added = 0
     for post in posts:
         if not post.get("link"):
@@ -312,10 +332,17 @@ def update_archive(posts: list[dict], path: Path | None = None, today: str | Non
             # 피드가 날짜·발췌를 빼고 보내는 날에도 예전에 받아 둔 값은 지키기
             for field in ("date", "published_at", "summary"):
                 record[field] = record[field] or old.get(field, "")
+        # 예전에 쌓인 레코드에 남은 폐기 초대 코드도 현행 코드로 바꿔 둡니다.
+        for field in ("title", "summary"):
+            record[field] = replace_old_invite_codes(record.get(field, ""))
         by_key[key] = record
 
+    for key, item in list(by_key.items()):
+        for field in ("title", "summary"):
+            item[field] = replace_old_invite_codes(item.get(field, ""))
+
     merged = sorted(by_key.values(), key=lambda item: (item.get("published_at", ""), item.get("link", "")), reverse=True)
-    if path.exists() and merged == existing:
+    if path.exists() and json.dumps(merged, ensure_ascii=False, sort_keys=True) == original_snapshot:
         return 0
 
     payload = {

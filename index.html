@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>정동수의 지식·연구 아카이브 | STARGATE</title>
-  <meta name="description" content="부동산·경제, 수학·AI, 정치·데이터 콘텐츠와 자유게시판을 한곳에서 만나보세요. 정동수 · Stargate Blog Hub.">
-  <meta name="keywords" content="부동산, 아파트 시황, 거시경제, 금리, 수학, AI, KOI, LLM, 정치 데이터, 도시 통계, 정동수, 스타게이트, 스타게이트연구소, 자유게시판">
-  <meta property="og:title" content="정동수의 지식·연구 아카이브 | STARGATE">
-  <meta property="og:description" content="부동산·경제, 수학·AI, 정치·데이터 콘텐츠와 자유게시판">
+  <title>스타게이트에듀 블로그 | 정보올림피아드 KOI·정보 내신·SW-AI·AI 자동화</title>
+  <meta name="description" content="스타게이트에듀 블로그. 2022 개정 교육과정 중·고등 정보 내신과 수행평가, 한국정보올림피아드(KOI) 입문 로드맵, 경기과학고 SW-AI 추천관찰전형, 1인 법인의 AI 비서 업무 자동화 가이드를 직접 정리합니다.">
+  <meta name="keywords" content="정보올림피아드, KOI, 정보 내신, 정보 수행평가, 2022 개정 교육과정, 경기과학고, SW-AI 추천관찰전형, 영재학교, C++, 파이썬, AI 자동화, 스타게이트에듀">
+  <meta name="author" content="정동수">
+  <meta property="og:title" content="스타게이트에듀 블로그 | 정보올림피아드 KOI·정보 내신·SW-AI·AI 자동화">
+  <meta property="og:description" content="정보올림피아드, 정보 내신, 영재고 SW-AI, AI 자동화를 교육 현장과 1인 법인 운영에서 정리한 가이드.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://blog.stargateedu.co.kr/">
+  <meta property="og:site_name" content="스타게이트에듀 블로그">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://blog.stargateedu.co.kr/assets/app/icon-512.png">
   <link rel="canonical" href="https://blog.stargateedu.co.kr/">
-  <meta name="generator" content="stargate-blog-hub · 2026-12-22 07:36 KST">
+  <meta name="generator" content="stargate-blog-hub · 2026-12-22 12:50 KST">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,40 +28,168 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/app/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/app/icon-192.png">
+  <style>
+    /* 스타게이트에듀 허브: 주제별 허브·가이드·전환 링크 (흰 배경, Pretendard) */
+    #topics-hub{padding:32px 0 10px}
+    .se-hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .se-hub-card{display:flex;flex-direction:column;gap:8px;padding:20px 18px;background:#fff;border:1px solid #dfe5ee;border-radius:16px;text-decoration:none;color:#16253e;transition:border-color .2s,box-shadow .2s,transform .2s}
+    .se-hub-card:hover,.se-hub-card:focus-visible{border-color:#275fbd;box-shadow:0 8px 24px rgba(23,44,74,.08);transform:translateY(-2px)}
+    .se-hub-card__kicker{font-size:.68rem;font-weight:800;letter-spacing:.04em;color:#275fbd}
+    .se-hub-card strong{font-size:1.02rem;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+    .se-hub-card span.se-hub-card__desc{font-size:.8rem;color:#5a6b82;line-height:1.65}
+    .se-hub-card .se-hub-card__go{margin-top:auto;padding-top:4px;font-size:.78rem;font-weight:700;color:#1b4f9c}
+    #guides{padding:26px 0 30px;border-top:1px solid #e2e8f1}
+    .se-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .se-guide-card{display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;background:#fff;border:1px solid #dfe5ee;border-radius:16px}
+    .se-guide-card__meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.72rem;color:#5a6b82}
+    .se-guide-card__meta .se-tag{padding:2px 9px;border-radius:999px;background:#eef3fb;color:#1b4f9c;font-weight:700}
+    .se-guide-card h3{margin:0;font-size:1.06rem;line-height:1.5;letter-spacing:-.02em;font-weight:700}
+    .se-guide-card h3 a{color:#16253e;text-decoration:none}
+    .se-guide-card h3 a:hover,.se-guide-card h3 a:focus-visible{color:#1b4f9c;text-decoration:underline;text-underline-offset:3px}
+    .se-guide-card p{margin:0;font-size:.85rem;line-height:1.72;color:#4c5b70}
+    .se-guide-card .se-guide-card__go{margin-top:auto;padding-top:6px;font-size:.8rem;font-weight:700;color:#1b4f9c;text-decoration:none}
+    .se-guide-card .se-guide-card__go:hover{text-decoration:underline}
+    .se-more-line{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:14px;font-size:.8rem;color:#5a6b82}
+    .se-more-line a{color:#1b4f9c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    #stargate{padding:28px 0 30px;border-top:1px solid #e2e8f1}
+    .se-link-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .se-link-box{padding:20px 20px 18px;background:#fff;border:1px solid #dfe5ee;border-radius:16px}
+    .se-link-box h3{margin:0 0 4px;font-size:.98rem;font-weight:700;letter-spacing:-.02em;color:#16253e}
+    .se-link-box p{margin:0 0 12px;font-size:.78rem;color:#5a6b82;line-height:1.65}
+    .se-link-box ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+    .se-link-box li{display:flex;gap:8px;align-items:baseline;font-size:.84rem;line-height:1.55}
+    .se-link-box li a{color:#1b4f9c;font-weight:600;text-decoration:none}
+    .se-link-box li a:hover{text-decoration:underline}
+    .se-link-box li span{color:#8a97a8;font-size:.74rem}
+    .se-phone{display:inline-flex;align-items:center;gap:8px;margin-top:2px;padding:9px 14px;border-radius:10px;background:#f4f7fc;color:#16253e;font-weight:700;font-size:.86rem;text-decoration:none}
+    .se-phone:hover{background:#e9f0fa}
+    #latest{border-top:1px solid #e2e8f1}
+    #latest .section-kicker{color:#5a6b82}
+    @media(max-width:900px){.se-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.se-guide-grid,.se-link-grid{grid-template-columns:1fr}}
+    @media(max-width:640px){.se-hub-grid{grid-template-columns:1fr;gap:9px}.se-hub-card{padding:16px}.se-guide-card{padding:18px 16px}.se-link-box{padding:16px 16px 14px}#topics-hub{padding-top:22px}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://blog.stargateedu.co.kr/#website",
+        "url": "https://blog.stargateedu.co.kr/",
+        "name": "스타게이트에듀 블로그",
+        "alternateName": "Stargate Edu Blog",
+        "inLanguage": "ko",
+        "description": "정보올림피아드 KOI, 중·고등 정보 내신, 영재고 SW-AI, 1인 법인의 AI 자동화를 정리하는 스타게이트에듀 공식 블로그.",
+        "publisher": {"@id": "https://blog.stargateedu.co.kr/#organization"}
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://blog.stargateedu.co.kr/#organization",
+        "name": "주식회사 별의문",
+        "alternateName": ["스타게이트에듀", "STARGATE EDU", "Stargate Corporation"],
+        "url": "https://www.stargateedu.co.kr/",
+        "telephone": "+82-70-8027-8225",
+        "email": "support@stargateedu.co.kr",
+        "sameAs": [
+          "https://blog.naver.com/stargate8224",
+          "https://blog.naver.com/stargate8225",
+          "https://jds0688.blogspot.com/",
+          "https://dongsoo.tistory.com/",
+          "https://www.instagram.com/jds0688/",
+          "https://github.com/DongsooJung"
+        ]
+      },
+      {
+        "@type": "EducationalOrganization",
+        "@id": "https://blog.stargateedu.co.kr/#educationalorganization",
+        "name": "스타게이트에듀",
+        "url": "https://www.stargateedu.co.kr/",
+        "telephone": "+82-70-8027-8225",
+        "email": "support@stargateedu.co.kr",
+        "areaServed": {"@type": "Country", "name": "대한민국"},
+        "parentOrganization": {"@id": "https://blog.stargateedu.co.kr/#organization"},
+        "knowsAbout": ["정보올림피아드", "KOI", "정보 내신", "2022 개정 교육과정", "경기과학고 SW-AI 추천관찰전형", "알고리즘", "C++", "파이썬", "AI 자동화"]
+      },
+      {
+        "@type": "Blog",
+        "@id": "https://blog.stargateedu.co.kr/#blog",
+        "url": "https://blog.stargateedu.co.kr/",
+        "name": "스타게이트에듀 블로그",
+        "inLanguage": "ko",
+        "publisher": {"@id": "https://blog.stargateedu.co.kr/#organization"},
+        "hasPart": [
+          {"@type": "Article", "headline": "2022 개정 교육과정 중·고등 정보 내신과 수행평가 정리", "url": "https://blog.stargateedu.co.kr/posts/info-naesin-guide-2026/", "datePublished": "2026-12-22"},
+          {"@type": "Article", "headline": "경기과학고 SW-AI 추천관찰전형 준비 가이드", "url": "https://blog.stargateedu.co.kr/posts/gyeonggi-science-sw-ai-guide/", "datePublished": "2026-12-22"},
+          {"@type": "Article", "headline": "KOI 정보올림피아드 입문 로드맵", "url": "https://blog.stargateedu.co.kr/posts/koi-beginner-roadmap/", "datePublished": "2026-12-22"},
+          {"@type": "Article", "headline": "1인 법인이 AI 비서 5명과 업무를 나누는 실제 방법", "url": "https://blog.stargateedu.co.kr/posts/one-person-company-5-ai-assistants/", "datePublished": "2026-12-22"}
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body data-post-count="20">
   <a class="skip-link" href="#main">본문 바로가기</a>
   <header class="hero">
     <div class="hero__inner">
       <div class="hero-topline">
-        <a class="brand" href="./" aria-label="STARGATE 블로그 홈"><span class="brand__mark" aria-hidden="true">✦</span><span>STARGATE</span><span class="brand__name">정동수의 블로그</span></a>
+        <a class="brand" href="./" aria-label="스타게이트에듀 블로그 홈"><span class="brand__mark" aria-hidden="true">✦</span><span>STARGATE EDU</span><span class="brand__name">스타게이트에듀 블로그</span></a>
         <nav class="nav-pills" aria-label="주요 메뉴">
-          <div class="nav-contact-links" role="group" aria-label="예약 및 상담"><a class="naver-booking-link" href="https://booking.naver.com/booking/6/bizes/1640996" target="_blank" rel="noopener">스타게이트 네이버 예약 ↗</a><a class="open-chat-link" href="https://open.kakao.com/o/gp59rISi" target="_blank" rel="noopener">스타게이트 오픈채팅방 ↗</a></div><a class="naver-cafe-link" href="https://cafe.naver.com/stargateedu" target="_blank" rel="noopener">스타게이트 에듀 네이버카페 ↗</a><a class="sms-console-link" href="https://stargate.stargate8225.workers.dev/sms/" target="_blank" rel="noopener">고객 문자 발송 ↗</a><a href="#latest">최신 글</a><a href="#categories">주제별 글</a><a href="#channels">채널</a><a href="https://dongsoojung.github.io/" target="_blank" rel="noopener">소개 ↗</a>
-          <details class="nav-more"><summary>더보기 <span aria-hidden="true">⌄</span></summary><div class="nav-more__menu"><a href="https://www.stargateedu.co.kr/">메인 포털 ↗</a><a href="./archive/">전체 아카이브</a><a href="./posts/">직접 쓴 글</a><a href="./math/">하루 한 문제</a><a href="./reading/">독서 기록</a><a href="./posts/pickle-invite/">피클 초대장</a><a href="#community">자유게시판</a></div></details>
+          <div class="nav-contact-links" role="group" aria-label="예약 및 상담"><a class="naver-booking-link" href="https://booking.naver.com/booking/6/bizes/1640996" target="_blank" rel="noopener">스타게이트 네이버 예약 ↗</a><a class="open-chat-link" href="https://open.kakao.com/o/gp59rISi" target="_blank" rel="noopener">스타게이트 오픈채팅방 ↗</a></div><a class="naver-cafe-link" href="https://cafe.naver.com/stargateedu" target="_blank" rel="noopener">스타게이트 에듀 네이버카페 ↗</a><a class="sms-console-link" href="https://stargate.stargate8225.workers.dev/sms/" target="_blank" rel="noopener">고객 문자 발송 ↗</a><a href="#topics-hub">주제별 허브</a><a href="#guides">가이드</a><a href="#channels">채널</a><a href="#latest">외부 채널 글</a><a href="https://dongsoojung.github.io/" target="_blank" rel="noopener">소개 ↗</a>
+          <details class="nav-more"><summary>더보기 <span aria-hidden="true">⌄</span></summary><div class="nav-more__menu"><a href="https://www.stargateedu.co.kr/">메인 포털 ↗</a><a href="https://digital.stargateedu.co.kr/">디지털 스토어 ↗</a><a href="./archive/">전체 아카이브</a><a href="./posts/">직접 쓴 글</a><a href="./math/">하루 한 문제</a><a href="./reading/">독서 기록</a><a href="./posts/pickle-invite/">피클 초대장</a><a href="#community">자유게시판</a></div></details>
         </nav>
       </div>
       <div class="hero-main">
-        <div class="hero-copy"><span class="eyebrow">IDEAS, RESEARCH &amp; LEARNING</span><h1>정동수의 지식·연구 <span>아카이브</span></h1><p>부동산과 경제, 수학과 AI, 도시와 사회.<br class="desktop-only"> 흩어진 글과 연구를 한곳에서 이어 읽습니다.</p></div>
-        <div class="hero-aside"><a class="author-link" href="https://dongsoojung.github.io/" target="_blank" rel="noopener"><span class="author-link__initial" aria-hidden="true">J</span><span><strong>정동수 · STARGATE</strong><small>연구·교육·AI를 연결하는 기록 ↗</small></span></a><div id="blog-visitor-counter" class="blog-visitor-counter" role="status" aria-live="polite" aria-atomic="true" data-state="loading" title="한국시간 기준 · 같은 브라우저 하루 1회 · 누적은 일별 방문 합계"><span class="blog-visitor-counter__label">블로그 방문</span><span>오늘 <strong id="blog-visitor-today">—</strong></span><span class="blog-visitor-counter__divider" aria-hidden="true">·</span><span>누적 <strong id="blog-visitor-total">—</strong></span></div></div>
+        <div class="hero-copy"><span class="eyebrow">STARGATE EDU BLOG</span><h1>스타게이트에듀 <span>블로그</span></h1><p>정보올림피아드와 정보 내신, 영재고 SW-AI, AI 자동화를 교육 현장과 1인 법인 운영에서 확인한 내용으로 정리합니다.</p></div>
+        <div class="hero-aside"><a class="author-link" href="https://dongsoojung.github.io/" target="_blank" rel="noopener"><span class="author-link__initial" aria-hidden="true">J</span><span><strong>정동수 · 스타게이트에듀</strong><small>교육·연구·AI를 연결하는 기록 ↗</small></span></a><div id="blog-visitor-counter" class="blog-visitor-counter" role="status" aria-live="polite" aria-atomic="true" data-state="loading" title="한국시간 기준 · 같은 브라우저 하루 1회 · 누적은 일별 방문 합계"><span class="blog-visitor-counter__label">블로그 방문</span><span>오늘 <strong id="blog-visitor-today">—</strong></span><span class="blog-visitor-counter__divider" aria-hidden="true">·</span><span>누적 <strong id="blog-visitor-total">—</strong></span></div></div>
       </div>
     </div>
   </header>
   <main id="main" class="container">
-    <section id="latest" aria-labelledby="latest-title">
-      <div class="section-heading section-heading--inline">
-        <div><span class="section-kicker">LATEST POSTS</span><h2 id="latest-title">새로 도착한 글 <span class="count">20</span></h2></div>
-        <div class="latest-refresh-controls">
-          <span class="updated-pill">수집 · 2026-12-22 07:36 KST</span>
-          <button id="refreshLatest" class="latest-refresh-button" type="button" aria-describedby="latestRefreshStatus">
-            <span class="refresh-icon" aria-hidden="true">↻</span>
-            <span class="refresh-label">업데이트 확인</span>
-          </button>
-          <span id="latestRefreshStatus" class="latest-refresh-status" role="status" aria-live="polite"></span>
-        </div>
+    <section id="topics-hub" aria-labelledby="topics-hub-title">
+      <div class="section-heading">
+        <div><span class="section-kicker">TOPIC HUBS</span><h2 id="topics-hub-title">주제별 허브</h2></div>
+        <p>검색으로 찾아온 질문을 가이드 한 편으로 답합니다.</p>
       </div>
-      <p class="latest-intro">여러 채널의 새 글을 발행 시각순으로 모았습니다. <span>한국시간 기준</span></p>
-      <div id="latest-list" class="latest-list" aria-live="polite"><article class="latest-item"><span class="channel-tag" style="--tag-color:#FF5900;">✍️ 정치·데이터</span><h3><a href="https://dongsoo.tistory.com/159" target="_blank" rel="noopener">대표와 연구자의 하루를 바꾸는 AI 비서, 피클(Pickle) 실제 활용기와 초대 링크</a></h3><time datetime="2026-12-21T09:54:23+09:00">2026.12.21<span class="latest-time"> · 09:54</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#b84b00;">📝 Google Blog</span><h3><a href="https://jds0688.blogspot.com/2026/12/ai-pickle-12.html" target="_blank" rel="noopener">나만의 AI 비서 &#39;피클(Pickle)&#39; 써 보실 분, 초대장 공유합니다 (12월 사용 후기)</a></h3><time datetime="2026-12-19T14:46:23+09:00">2026.12.19<span class="latest-time"> · 14:46</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#b84b00;">📝 Google Blog</span><h3><a href="https://jds0688.blogspot.com/2026/12/blog-post.html" target="_blank" rel="noopener">피클 초대장 하나 더 열었습니다</a></h3><time datetime="2026-12-16T19:10:50+09:00">2026.12.16<span class="latest-time"> · 19:10</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#03C75A;">📒 부동산·경제</span><h3><a href="https://blog.naver.com/stargate8224/224518654507" target="_blank" rel="noopener">버드 가입 초대장</a></h3><time datetime="2026-12-16T11:51:17+09:00">2026.12.16<span class="latest-time"> · 11:51</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#FF5900;">✍️ 정치·데이터</span><h3><a href="https://dongsoo.tistory.com/158" target="_blank" rel="noopener">피클 초대장 최신</a></h3><time datetime="2026-12-16T11:16:34+09:00">2026.12.16<span class="latest-time"> · 11:16</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#b84b00;">📝 Google Blog</span><h3><a href="https://jds0688.blogspot.com/2026/12/ai-pickle.html" target="_blank" rel="noopener">[사용후기] 내 피클 나만의 AI 에이전트, 피클(Pickle) 초대해요</a></h3><time datetime="2026-12-16T10:32:44+09:00">2026.12.16<span class="latest-time"> · 10:32</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#03C75A;">📒 부동산·경제</span><h3><a href="https://blog.naver.com/stargate8224/224517170040" target="_blank" rel="noopener">AI 비서 피클 후기</a></h3><time datetime="2026-12-15T16:04:22+09:00">2026.12.15<span class="latest-time"> · 16:04</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#2DB400;">🏢 수학·AI</span><h3><a href="https://blog.naver.com/stargate8225/224516983613" target="_blank" rel="noopener">2025·2026년 1차 동상 커트라인</a></h3><time datetime="2026-12-15T13:48:18+09:00">2026.12.15<span class="latest-time"> · 13:48</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#2DB400;">🏢 수학·AI</span><h3><a href="https://blog.naver.com/stargate8225/224513697801" target="_blank" rel="noopener">피클 초대</a></h3><time datetime="2026-12-12T18:36:25+09:00">2026.12.12<span class="latest-time"> · 18:36</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#03C75A;">📒 부동산·경제</span><h3><a href="https://blog.naver.com/stargate8224/224513696438" target="_blank" rel="noopener">[공유] 나만의 AI 에이전트, 피클에 초대해요. 피클에 가입하면 서로의 피클끼리 이야기할 수 있어요. https://pickle.com/i/F3R5JJGKH8Q6</a></h3><time datetime="2026-12-12T18:34:32+09:00">2026.12.12<span class="latest-time"> · 18:34</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#03C75A;">📒 부동산·경제</span><h3><a href="https://blog.naver.com/stargate8224/224513580909" target="_blank" rel="noopener">피클 초대장</a></h3><time datetime="2026-12-12T16:09:38+09:00">2026.12.12<span class="latest-time"> · 16:09</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#03C75A;">📒 부동산·경제</span><h3><a href="https://blog.naver.com/stargate8224/224512191039" target="_blank" rel="noopener">피클 초대장</a></h3><time datetime="2026-12-11T10:59:30+09:00">2026.12.11<span class="latest-time"> · 10:59</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#FF5900;">✍️ 정치·데이터</span><h3><a href="https://dongsoo.tistory.com/157" target="_blank" rel="noopener">피클 초대장</a></h3><time datetime="2026-12-11T10:46:12+09:00">2026.12.11<span class="latest-time"> · 10:46</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#2DB400;">🏢 수학·AI</span><h3><a href="https://blog.naver.com/stargate8225/224507633945" target="_blank" rel="noopener">교사가 쓰는 AI 과목 교과서 16종, 2028년 3월 교실로 — 선형대수부터 윤리까지, &#39;AI 쓰는 법&#39;보다 &#39;AI를 이해하는 힘&#39;을 담는다</a></h3><time datetime="2026-12-07T20:07:35+09:00">2026.12.07<span class="latest-time"> · 20:07</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#2DB400;">🏢 수학·AI</span><h3><a href="https://blog.naver.com/stargate8225/224507594268" target="_blank" rel="noopener">평가원, 태블릿 없는 40분 AI 소양 수업 제시 — &#39;가장 많이 나온 답&#39;과 &#39;정답&#39;을 가르는 힘은 확률과 데이터 해석에서 자랍니다</a></h3><time datetime="2026-12-07T19:29:49+09:00">2026.12.07<span class="latest-time"> · 19:29</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#2DB400;">🏢 수학·AI</span><h3><a href="https://blog.naver.com/stargate8225/224500291924" target="_blank" rel="noopener">앤트로픽, 차세대 모델 학습 6주 이상 연기·&#39;AI 속도 제한&#39; 입법 제안 — 선두 기업이 먼저 밟은 브레이크, 업계의 규칙이 될까</a></h3><time datetime="2026-12-01T21:36:59+09:00">2026.12.01<span class="latest-time"> · 21:36</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#FF5900;">✍️ 정치·데이터</span><h3><a href="https://dongsoo.tistory.com/154" target="_blank" rel="noopener">[가산 맛집] 매일 뽑는 생면과 쇠고기 듬뿍, 가산디지털단지 쌀국수 &#39;찐퍼&#39; 후기</a></h3><time datetime="2026-11-29T23:24:00+09:00">2026.11.29<span class="latest-time"> · 23:24</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#FF5900;">✍️ 정치·데이터</span><h3><a href="https://dongsoo.tistory.com/153" target="_blank" rel="noopener">에이전트라는 말이 무대에 오른 날</a></h3><time datetime="2026-11-22T13:16:04+09:00">2026.11.22<span class="latest-time"> · 13:16</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#b84b00;">📝 Google Blog</span><h3><a href="https://jds0688.blogspot.com/2026/10/ai_0763633603.html" target="_blank" rel="noopener">학생 프로젝트에서 AI 사용 기록을 남기는 간단한 양식</a></h3><time datetime="2026-10-17T13:52:00+09:00">2026.10.17<span class="latest-time"> · 13:52</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#b84b00;">📝 Google Blog</span><h3><a href="https://jds0688.blogspot.com/2026/10/ai_0305244269.html" target="_blank" rel="noopener">AI가 요약한 자료의 원출처를 찾는 세 단계</a></h3><time datetime="2026-10-17T12:05:00+09:00">2026.10.17<span class="latest-time"> · 12:05</span></time></article></div>
-      <div class="latest-more"><p id="latest-visible-status" role="status" aria-live="polite"></p><a class="latest-archive-link" href="./archive/">지난 글 전체 보기 · 연도별 아카이브 →</a><button id="latest-show-more" class="latest-show-more" type="button" aria-controls="latest-list" hidden>글 더 보기 <span aria-hidden="true">↓</span></button></div>
+      <div class="se-hub-grid">
+        <a class="se-hub-card" href="./posts/koi-beginner-roadmap/"><span class="se-hub-card__kicker">정보올림피아드 · KOI</span><strong>KOI 입문 로드맵</strong><span class="se-hub-card__desc">KOI 일정과 문제 구성, C++와 Python 선택 기준, 단계별 공부 순서.</span><span class="se-hub-card__go">가이드 읽기 →</span></a>
+        <a class="se-hub-card" href="./posts/info-naesin-guide-2026/"><span class="se-hub-card__kicker">중·고등 정보 내신</span><strong>정보 내신과 수행평가</strong><span class="se-hub-card__desc">2022 개정 교육과정 시수, 성취도·등급 병기, 경기도 수행평가 기준.</span><span class="se-hub-card__go">가이드 읽기 →</span></a>
+        <a class="se-hub-card" href="./posts/gyeonggi-science-sw-ai-guide/"><span class="se-hub-card__kicker">영재고 · SW-AI</span><strong>경기과학고 SW-AI</strong><span class="se-hub-card__desc">추천관찰전형 3단계 전형, 자기소개서 문항, 무료 문제 풀이 활용.</span><span class="se-hub-card__go">가이드 읽기 →</span></a>
+        <a class="se-hub-card" href="./posts/one-person-company-5-ai-assistants/"><span class="se-hub-card__kicker">AI 자동화 · 운영</span><strong>1인 법인 AI 비서 5명</strong><span class="se-hub-card__desc">역할 분배 기준, 자동화 체크리스트, 승인선을 정하는 법.</span><span class="se-hub-card__go">가이드 읽기 →</span></a>
+      </div>
+    </section>
+    <section id="guides" aria-labelledby="guides-title">
+      <div class="section-heading">
+        <div><span class="section-kicker">ORIGINAL GUIDES</span><h2 id="guides-title">스타게이트에듀가 직접 쓴 가이드</h2></div>
+        <p>공식 자료를 확인해 정리한 글입니다.</p>
+      </div>
+      <div class="se-guide-grid">
+        <article class="se-guide-card">
+          <div class="se-guide-card__meta"><span class="se-tag">정보 내신</span><time datetime="2026-12-22">2026.12.22</time></div>
+          <h3><a href="./posts/info-naesin-guide-2026/">2022 개정 교육과정 중·고등 정보 내신과 수행평가 정리</a></h3>
+          <p>초등 실과 34시간, 중학교 정보 68시간, 고등 정보 4과목 체계. 2025년 고1부터 달라진 성취도와 5등급 병기, 경기도 수행평가 기준을 한 번에 정리했습니다.</p>
+          <a class="se-guide-card__go" href="./posts/info-naesin-guide-2026/" aria-label="2022 개정 교육과정 중·고등 정보 내신과 수행평가 정리 읽기">가이드 읽기 →</a>
+        </article>
+        <article class="se-guide-card">
+          <div class="se-guide-card__meta"><span class="se-tag">영재고·SW-AI</span><time datetime="2026-12-22">2026.12.22</time></div>
+          <h3><a href="./posts/gyeonggi-science-sw-ai-guide/">경기과학고 SW-AI 추천관찰전형 준비 가이드</a></h3>
+          <p>정원 내 10명 내외 선발, 3단계 전형, 자기소개서 1,500·1,500·600자, 경쟁률 변화, 무료로 쓸 수 있는 오일러OJ 활용법을 공식 자료 기준으로 정리했습니다.</p>
+          <a class="se-guide-card__go" href="./posts/gyeonggi-science-sw-ai-guide/" aria-label="경기과학고 SW-AI 추천관찰전형 준비 가이드 읽기">가이드 읽기 →</a>
+        </article>
+        <article class="se-guide-card">
+          <div class="se-guide-card__meta"><span class="se-tag">정보올림피아드·KOI</span><time datetime="2026-12-22">2026.12.22</time></div>
+          <h3><a href="./posts/koi-beginner-roadmap/">KOI 정보올림피아드 입문 로드맵: C++와 Python 선택, 알고리즘 공부 순서</a></h3>
+          <p>2026년 KOI 일정과 문제 구성, C++와 Python 선택 기준, 입문부터 2차 대회까지 단계별 공부 순서를 정리했습니다.</p>
+          <a class="se-guide-card__go" href="./posts/koi-beginner-roadmap/" aria-label="KOI 정보올림피아드 입문 로드맵 읽기">가이드 읽기 →</a>
+        </article>
+        <article class="se-guide-card">
+          <div class="se-guide-card__meta"><span class="se-tag">AI 자동화·운영</span><time datetime="2026-12-22">2026.12.22</time></div>
+          <h3><a href="./posts/one-person-company-5-ai-assistants/">1인 법인이 AI 비서 5명과 업무를 나누는 실제 방법</a></h3>
+          <p>역할 분배 기준, 짧은 지시가 통하도록 기준을 남기는 법, 업무 자동화 체크리스트와 승인선을 경험으로 정리했습니다.</p>
+          <a class="se-guide-card__go" href="./posts/one-person-company-5-ai-assistants/" aria-label="1인 법인이 AI 비서 5명과 업무를 나누는 실제 방법 읽기">가이드 읽기 →</a>
+        </article>
+      </div>
+      <p class="se-more-line"><span>최근 사용 후기</span><a href="./posts/pickle-review-dec/">AI 비서 피클 12월 사용 후기</a><a href="./posts/pickle-invite/">피클 3주 사용기</a><a href="./posts/">직접 쓴 글 전체 보기 →</a></p>
     </section>
     <section id="categories" aria-labelledby="categories-title"><div class="section-heading"><div><span class="section-kicker">TOPICS</span><h2 id="categories-title">주제로 찾아 읽기</h2></div></div><div class="categories"><a class="category-card" href="https://blog.naver.com/stargate8224" target="_blank" rel="noopener"><strong>🏠 부동산·경제</strong><span>아파트 시황, 금리, 거시경제</span></a><a class="category-card" href="https://blog.naver.com/stargate8225" target="_blank" rel="noopener"><strong>🧮 수학·AI</strong><span>KOI, 서술형 AI, 학습·연구</span></a><a class="category-card" href="https://dongsoo.tistory.com/" target="_blank" rel="noopener"><strong>📊 정치·데이터</strong><span>정치 이슈, 지표, 사회 통계</span></a><a class="category-card" href="https://www.stargateedu.co.kr/research/" target="_blank" rel="noopener"><strong>🏙️ 도시·연구</strong><span>스마트도시, 공간계량, 인구</span></a><a class="category-card" href="./reading/"><strong>📚 출판·서평</strong><span>책 추천, 독후감, 출판 기록</span></a></div></section>
     <section id="channels" aria-labelledby="channels-title">
@@ -97,13 +229,77 @@
       <article class="panel board-form-panel"><span class="panel-label">새 글 작성</span><form id="boardForm"><div class="form-row"><label><span>닉네임</span><input id="boardNickname" name="nickname" required maxlength="24" placeholder="닉네임"></label><label><span>분류</span><select id="boardCategory" name="category"><option value="자유">자유</option><option value="질문">질문</option><option value="후기">후기</option><option value="건의">건의</option></select></label></div><label><span>제목</span><input id="boardTitle" name="title" required maxlength="100" placeholder="제목을 입력하세요"></label><label><span>내용</span><textarea id="boardContent" name="content" required maxlength="2000" rows="7" placeholder="서로 존중하는 표현으로 작성해 주세요."></textarea></label><label class="honeypot" aria-hidden="true">웹사이트<input id="boardWebsite" name="website" tabindex="-1" autocomplete="off"></label><button class="primary-button" type="submit">게시글 등록</button><p id="boardFormMessage" class="form-message" aria-live="polite"></p></form></article>
       <div class="board-feed"><div class="board-toolbar"><div class="filter-buttons" role="group" aria-label="게시글 분류 필터"><button type="button" class="active" data-filter="전체">전체</button><button type="button" data-filter="질문">질문</button><button type="button" data-filter="후기">후기</button><button type="button" data-filter="건의">건의</button></div><button id="refreshBoard" class="ghost-button" type="button">새로고침</button></div><div id="boardList" class="board-list" aria-live="polite"><div class="empty">게시글을 불러오는 중입니다.</div></div></div>
     </div></div></details></section>
+    <section id="stargate" aria-labelledby="stargate-title">
+      <div class="section-heading">
+        <div><span class="section-kicker">STARGATE EDU</span><h2 id="stargate-title">스타게이트에듀 안내와 문의</h2></div>
+        <p>상담과 제작 의뢰는 아래에서 이어집니다.</p>
+      </div>
+      <div class="se-link-grid">
+        <div class="se-link-box">
+          <h3>스타게이트에듀 문의·상담</h3>
+          <p>KOI·정보 내신·영재학교 SW-AI 상담과 수업 문의를 받습니다.</p>
+          <ul>
+            <li><a href="https://www.stargateedu.co.kr/">스타게이트에듀 메인 포털</a></li>
+            <li><a href="https://www.stargateedu.co.kr/inquiry/">1:1 문의 게시판</a></li>
+            <li><a href="https://www.stargateedu.co.kr/callback/">전화 상담 신청</a></li>
+            <li><a href="https://www.stargateedu.co.kr/consult/">1:1 멘토링</a></li>
+            <li><a href="https://www.stargateedu.co.kr/koi-coach/">KOI·알고리즘 문제풀이</a></li>
+          </ul>
+          <a class="se-phone" href="tel:070-8027-8225">대표전화 070-8027-8225</a>
+        </div>
+        <div class="se-link-box">
+          <h3>디지털 스토어: 전자책·강의·컨설팅</h3>
+          <p>KOI 학습 자료와 1:1 전략 컨설팅을 온라인으로 받아 봅니다.</p>
+          <ul>
+            <li><a href="https://digital.stargateedu.co.kr/koi-100-algorithms.html">KOI 100개 핵심 알고리즘 가이드 (전자책)</a></li>
+            <li><a href="https://digital.stargateedu.co.kr/koi-intro-course.html">KOI 입문 강의 · C++ 기초</a></li>
+            <li><a href="https://digital.stargateedu.co.kr/strategy-consulting.html">1:1 전략 컨설팅 · 90분</a></li>
+            <li><a href="https://digital.stargateedu.co.kr/">디지털 스토어 전체 보기</a></li>
+          </ul>
+        </div>
+        <div class="se-link-box">
+          <h3>크몽: 제작·분석 의뢰</h3>
+          <p>업무 자동화, 학원·기업 웹, 공간데이터 분석을 맡아 제작합니다.</p>
+          <ul>
+            <li><a href="https://kmong.com/gig/942611" target="_blank" rel="noopener">n8n/Python 업무 자동화 데이터 파이프라인 구축 ↗</a></li>
+            <li><a href="https://kmong.com/gig/940071" target="_blank" rel="noopener">학원·기업 반응형 웹 + 자동채점 진단시스템 제작 ↗</a></li>
+            <li><a href="https://kmong.com/gig/940358" target="_blank" rel="noopener">공간데이터 GIS 상권 통계 분석 및 대시보드 제작 ↗</a></li>
+          </ul>
+        </div>
+        <div class="se-link-box">
+          <h3>피클 초대장</h3>
+          <p>1인 법인이 AI 비서 5명과 일을 나누는 데 쓰는 도구입니다. 아래 링크로 가입할 수 있습니다.</p>
+          <ul>
+            <li><a href="https://pickle.com/i/VTLHPHV3JT5S" target="_blank" rel="noopener">피클 초대 링크: pickle.com/i/VTLHPHV3JT5S ↗</a></li>
+            <li><a href="./posts/pickle-invite/">AI 비서 피클 3주 사용기</a></li>
+            <li><a href="./posts/pickle-review-dec/">피클 12월 사용 후기</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="latest" aria-labelledby="latest-title">
+      <div class="section-heading section-heading--inline">
+        <div><span class="section-kicker">EXTERNAL CHANNELS</span><h2 id="latest-title">외부 채널 최신 글 <span class="count">20</span></h2></div>
+        <div class="latest-refresh-controls">
+          <span class="updated-pill">수집 · 2026-12-22 12:50 KST</span>
+          <button id="refreshLatest" class="latest-refresh-button" type="button" aria-describedby="latestRefreshStatus">
+            <span class="refresh-icon" aria-hidden="true">↻</span>
+            <span class="refresh-label">업데이트 확인</span>
+          </button>
+          <span id="latestRefreshStatus" class="latest-refresh-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+      <p class="latest-intro">티스토리, 네이버 블로그, 구글 블로그, 유튜브에 올린 새 글을 발행 시각순으로 모았습니다. <span>한국시간 기준</span></p>
+      <div id="latest-list" class="latest-list" aria-live="polite"><article class="latest-item"><span class="channel-tag" style="--tag-color:#FF5900;">✍️ 정치·데이터</span><h3><a href="https://dongsoo.tistory.com/159" target="_blank" rel="noopener">대표와 연구자의 하루를 바꾸는 AI 비서, 피클(Pickle) 실제 활용기와 초대 링크</a></h3><time datetime="2026-12-21T09:54:23+09:00">2026.12.21<span class="latest-time"> · 09:54</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#b84b00;">📝 Google Blog</span><h3><a href="https://jds0688.blogspot.com/2026/12/ai-pickle-12.html" target="_blank" rel="noopener">나만의 AI 비서 &#39;피클(Pickle)&#39; 써 보실 분, 초대장 공유합니다 (12월 사용 후기)</a></h3><time datetime="2026-12-19T14:46:23+09:00">2026.12.19<span class="latest-time"> · 14:46</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#b84b00;">📝 Google Blog</span><h3><a href="https://jds0688.blogspot.com/2026/12/blog-post.html" target="_blank" rel="noopener">피클 초대장 하나 더 열었습니다</a></h3><time datetime="2026-12-16T19:10:50+09:00">2026.12.16<span class="latest-time"> · 19:10</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#03C75A;">📒 부동산·경제</span><h3><a href="https://blog.naver.com/stargate8224/224518654507" target="_blank" rel="noopener">버드 가입 초대장</a></h3><time datetime="2026-12-16T11:51:17+09:00">2026.12.16<span class="latest-time"> · 11:51</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#FF5900;">✍️ 정치·데이터</span><h3><a href="https://dongsoo.tistory.com/158" target="_blank" rel="noopener">피클 초대장 최신</a></h3><time datetime="2026-12-16T11:16:34+09:00">2026.12.16<span class="latest-time"> · 11:16</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#b84b00;">📝 Google Blog</span><h3><a href="https://jds0688.blogspot.com/2026/12/ai-pickle.html" target="_blank" rel="noopener">[사용후기] 내 피클 나만의 AI 에이전트, 피클(Pickle) 초대해요</a></h3><time datetime="2026-12-16T10:32:44+09:00">2026.12.16<span class="latest-time"> · 10:32</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#03C75A;">📒 부동산·경제</span><h3><a href="https://blog.naver.com/stargate8224/224517170040" target="_blank" rel="noopener">AI 비서 피클 후기</a></h3><time datetime="2026-12-15T16:04:22+09:00">2026.12.15<span class="latest-time"> · 16:04</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#2DB400;">🏢 수학·AI</span><h3><a href="https://blog.naver.com/stargate8225/224516983613" target="_blank" rel="noopener">2025·2026년 1차 동상 커트라인</a></h3><time datetime="2026-12-15T13:48:18+09:00">2026.12.15<span class="latest-time"> · 13:48</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#2DB400;">🏢 수학·AI</span><h3><a href="https://blog.naver.com/stargate8225/224513697801" target="_blank" rel="noopener">피클 초대</a></h3><time datetime="2026-12-12T18:36:25+09:00">2026.12.12<span class="latest-time"> · 18:36</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#03C75A;">📒 부동산·경제</span><h3><a href="https://blog.naver.com/stargate8224/224513580909" target="_blank" rel="noopener">피클 초대장</a></h3><time datetime="2026-12-12T16:09:38+09:00">2026.12.12<span class="latest-time"> · 16:09</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#03C75A;">📒 부동산·경제</span><h3><a href="https://blog.naver.com/stargate8224/224512191039" target="_blank" rel="noopener">피클 초대장</a></h3><time datetime="2026-12-11T10:59:30+09:00">2026.12.11<span class="latest-time"> · 10:59</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#FF5900;">✍️ 정치·데이터</span><h3><a href="https://dongsoo.tistory.com/157" target="_blank" rel="noopener">피클 초대장</a></h3><time datetime="2026-12-11T10:46:12+09:00">2026.12.11<span class="latest-time"> · 10:46</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#2DB400;">🏢 수학·AI</span><h3><a href="https://blog.naver.com/stargate8225/224507633945" target="_blank" rel="noopener">교사가 쓰는 AI 과목 교과서 16종, 2028년 3월 교실로 — 선형대수부터 윤리까지, &#39;AI 쓰는 법&#39;보다 &#39;AI를 이해하는 힘&#39;을 담는다</a></h3><time datetime="2026-12-07T20:07:35+09:00">2026.12.07<span class="latest-time"> · 20:07</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#2DB400;">🏢 수학·AI</span><h3><a href="https://blog.naver.com/stargate8225/224507594268" target="_blank" rel="noopener">평가원, 태블릿 없는 40분 AI 소양 수업 제시 — &#39;가장 많이 나온 답&#39;과 &#39;정답&#39;을 가르는 힘은 확률과 데이터 해석에서 자랍니다</a></h3><time datetime="2026-12-07T19:29:49+09:00">2026.12.07<span class="latest-time"> · 19:29</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#03C75A;">📒 부동산·경제</span><h3><a href="https://blog.naver.com/stargate8224/224507590778" target="_blank" rel="noopener">전국 법원 경매 신청 33만 건, 낙찰가율 58.3% — &#34;2022년 조정 장세 재연&#34; 전망을 데이터로 읽습니다</a></h3><time datetime="2026-12-07T19:26:26+09:00">2026.12.07<span class="latest-time"> · 19:26</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#2DB400;">🏢 수학·AI</span><h3><a href="https://blog.naver.com/stargate8225/224500291924" target="_blank" rel="noopener">앤트로픽, 차세대 모델 학습 6주 이상 연기·&#39;AI 속도 제한&#39; 입법 제안 — 선두 기업이 먼저 밟은 브레이크, 업계의 규칙이 될까</a></h3><time datetime="2026-12-01T21:36:59+09:00">2026.12.01<span class="latest-time"> · 21:36</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#FF5900;">✍️ 정치·데이터</span><h3><a href="https://dongsoo.tistory.com/154" target="_blank" rel="noopener">[가산 맛집] 매일 뽑는 생면과 쇠고기 듬뿍, 가산디지털단지 쌀국수 &#39;찐퍼&#39; 후기</a></h3><time datetime="2026-11-29T23:24:00+09:00">2026.11.29<span class="latest-time"> · 23:24</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#FF5900;">✍️ 정치·데이터</span><h3><a href="https://dongsoo.tistory.com/153" target="_blank" rel="noopener">에이전트라는 말이 무대에 오른 날</a></h3><time datetime="2026-11-22T13:16:04+09:00">2026.11.22<span class="latest-time"> · 13:16</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#b84b00;">📝 Google Blog</span><h3><a href="https://jds0688.blogspot.com/2026/10/ai_0763633603.html" target="_blank" rel="noopener">학생 프로젝트에서 AI 사용 기록을 남기는 간단한 양식</a></h3><time datetime="2026-10-17T13:52:00+09:00">2026.10.17<span class="latest-time"> · 13:52</span></time></article><article class="latest-item"><span class="channel-tag" style="--tag-color:#b84b00;">📝 Google Blog</span><h3><a href="https://jds0688.blogspot.com/2026/10/ai_0305244269.html" target="_blank" rel="noopener">AI가 요약한 자료의 원출처를 찾는 세 단계</a></h3><time datetime="2026-10-17T12:05:00+09:00">2026.10.17<span class="latest-time"> · 12:05</span></time></article></div>
+      <div class="latest-more"><p id="latest-visible-status" role="status" aria-live="polite"></p><a class="latest-archive-link" href="./archive/">지난 글 전체 보기 · 연도별 아카이브 →</a><button id="latest-show-more" class="latest-show-more" type="button" aria-controls="latest-list" hidden>글 더 보기 <span aria-hidden="true">↓</span></button></div>
+    </section>
   </main>
 <section class="sg-app-install" aria-label="스타게이트 공식 앱 설치">
 <style>.sg-app-install{max-width:1120px;margin:32px auto;padding:0 16px;box-sizing:border-box}.sg-app-install .sg-ai-card{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:20px 22px;border:1px solid rgba(127,127,127,.3);border-radius:16px;background:rgba(127,127,127,.06)}.sg-app-install .sg-ai-kicker{font-size:11px;letter-spacing:.12em;opacity:.7;font-weight:700}.sg-app-install h2{margin:4px 0 6px;font-size:20px}.sg-app-install p{margin:0;font-size:14px;opacity:.8;line-height:1.6}.sg-app-install .sg-ai-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 20px;border-radius:12px;background:#000;color:#fff!important;border:1px solid #3c3c3c;text-decoration:none!important;white-space:nowrap}.sg-app-install .sg-ai-btn:hover{background:#1f1f1f}.sg-app-install .sg-ai-btn small{display:block;font-size:11px;line-height:1.1;opacity:.85}.sg-app-install .sg-ai-btn b{display:block;font-size:17px;line-height:1.2}@media(max-width:560px){.sg-app-install .sg-ai-card{flex-direction:column;align-items:stretch;text-align:center}.sg-app-install .sg-ai-btn{justify-content:center}}</style>
 <div class="sg-ai-card"><div><div class="sg-ai-kicker">STARGATE · ANDROID APP</div><h2>스타게이트 공식 앱 설치</h2><p>KOI 기출 아카이브, AI 수학 채점, 1:1 상담 신청을 앱에서 바로 이용하세요. 회원가입 없이 사용할 수 있습니다.</p></div>
 <a class="sg-ai-btn" href="https://play.google.com/store/apps/details?id=kr.co.stargateedu.twa&referrer=utm_source%3Dblog%26utm_medium%3Dinstall_section" target="_blank" rel="noopener noreferrer" aria-label="Google Play에서 스타게이트 앱 설치하기, 새 창"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#00d7fe" d="M3.6 2.2 13.4 12l-9.8 9.8c-.3-.2-.5-.6-.5-1.1V3.3c0-.5.2-.9.5-1.1z"/><path fill="#ffce00" d="M16.8 15.4 13.4 12l3.4-3.4 4 2.3c1.1.6 1.1 1.7 0 2.3z"/><path fill="#ff3a44" d="M16.8 15.4 13.4 12l-9.8 9.8c.4.4 1 .4 1.7 0z"/><path fill="#00f076" d="M16.8 8.6 5.3 2.2c-.7-.4-1.3-.4-1.7 0l9.8 9.8z"/></svg><span><small>다운로드하기</small><b>Google Play</b></span></a></div>
 </section>
-  <footer><p>&copy; 2026 Stargate Corporation · 주식회사 별의문</p><p><a href="mailto:support@stargateedu.co.kr">문의</a><span>·</span><a class="footer-home" href="https://www.stargateedu.co.kr/">www.stargateedu.co.kr</a></p><p class="footer-meta">RSS 자동 갱신 · 마지막 업데이트: 2026-12-22 07:36 KST</p><p class="footer-business">상호 : 주식회사 별의문 · 사업자번호 : 848-86-03835 · 통신판매업신고번호 : 2025-서울강남-05246호</p></footer>
+  <footer><p>&copy; 2026 Stargate Corporation · 주식회사 별의문 · 대표전화 070-8027-8225</p><p><a href="mailto:support@stargateedu.co.kr">문의</a><span>·</span><a class="footer-home" href="https://www.stargateedu.co.kr/">www.stargateedu.co.kr</a></p><p class="footer-meta">RSS 자동 갱신 · 마지막 업데이트: 2026-12-22 12:50 KST</p><p class="footer-business">상호 : 주식회사 별의문 · 사업자번호 : 848-86-03835 · 통신판매업신고번호 : 2025-서울강남-05246호</p></footer>
   <script src="./community.js?v=20260723" defer></script>
   <script src="./latest-refresh.js?v=20261016-phase2" defer></script>
   <script src="./notion-feed.js?v=20260803" defer></script>

@@ -21,6 +21,14 @@ HUB = "https://blog.stargateedu.co.kr/"
 UA = "stargate-blog-reader/1.0"
 ALLOW_TAGS = {"p", "br", "h2", "h3", "h4", "ul", "ol", "li", "blockquote", "strong", "em", "a", "pre", "code"}
 
+# 폐기된 피클 초대 코드. RSS 원문에 남아 있어도 읽기 앱 피드에는 노출하지 않습니다.
+OLD_INVITE_RE = re.compile("F3R5JJGKH8Q6|6B6KHXZWTCLY")
+CURRENT_INVITE_CODE = "VTLHPHV3JT5S"
+
+
+def replace_old_invite_codes(text: str) -> str:
+    return OLD_INVITE_RE.sub(CURRENT_INVITE_CODE, text or "")
+
 TOPICS = [
     {"id": "realestate", "name": "부동산·경제", "blurb": "아파트 시황, 금리, 거시경제"},
     {"id": "math-ai", "name": "수학·AI", "blurb": "KOI, 서술형 AI, 학습·연구"},
@@ -285,12 +293,15 @@ def parse_hub(html: str) -> tuple[str, list[dict]]:
         if not (href and title and when):
             continue
         url = href.group(1)
+        raw_title = title.group(1).strip()
+        if OLD_INVITE_RE.search(raw_title) or OLD_INVITE_RE.search(url):
+            continue
         channel_id = channel_for(url)
         if not channel_id:
             continue
         items.append(
             {
-                "title": title.group(1).strip(),
+                "title": replace_old_invite_codes(raw_title),
                 "url": url,
                 "publishedAt": when.group(1),
                 "channelId": channel_id,
@@ -341,13 +352,13 @@ def post_record(raw: dict, indexes: list[dict[str, dict]], on_home: bool) -> dic
     summary = raw.get("summary") or plain(extra["body"] if extra else "", 180)
     return {
         "id": f"{channel_id}-{slug(raw['url'])}",
-        "title": raw["title"],
+        "title": replace_old_invite_codes(raw["title"]),
         "url": raw["url"],
         "publishedAt": raw["publishedAt"],
         "channelId": channel_id,
         "topic": raw.get("topic") or topic_for(channel_id, raw["title"], raw.get("category")),
-        "summary": summary,
-        "bodyHtml": body_html or None,
+        "summary": replace_old_invite_codes(summary),
+        "bodyHtml": replace_old_invite_codes(body_html) or None,
         "read": read,
         "onHome": on_home,
     }
@@ -364,14 +375,14 @@ def notion_posts(payload: dict) -> list[dict]:
         posts.append(
             {
                 "id": "notion-" + item["id"].replace("-", ""),
-                "title": item["title"],
+                "title": replace_old_invite_codes(item["title"]),
                 "url": url,
                 "publishedAt": published,
                 "channelId": "notion",
                 "topic": topic_for("notion", item["title"], item.get("category")),
                 "category": item.get("category") or "",
-                "summary": item.get("summary") or plain(body, 180),
-                "bodyHtml": body or None,
+                "summary": replace_old_invite_codes(item.get("summary") or plain(body, 180)),
+                "bodyHtml": replace_old_invite_codes(body) or None,
                 "read": "in-app" if body else "external",
                 "onHome": False,
             }
@@ -509,8 +520,12 @@ def visitors() -> dict:
 def main() -> None:
     hub_html = fetch(HUB).decode("utf-8", "replace")
     generator, home = parse_hub(hub_html)
+    if not home:
+        raise SystemExit("홈에서 최신 글을 찾지 못했습니다: 0편")
+    # 홈 목록은 RSS 상황에 따라 20편보다 적을 수 있습니다(폐기 초대 코드 글 제외 포함).
+    # 편수는 알리기만 하고, 있는 목록 그대로 피드를 만듭니다.
     if len(home) != 20:
-        raise SystemExit(f"홈 최신 글이 20편이 아닙니다: {len(home)}")
+        print(f"notice: 홈 최신 글이 20편이 아닙니다({len(home)}편). 있는 목록으로 피드를 만듭니다.")
     indexes = [
         parse_rss(fetch("https://dongsoo.tistory.com/rss")),
         parse_rss(fetch("https://jds0688.blogspot.com/feeds/posts/default?alt=rss")),
