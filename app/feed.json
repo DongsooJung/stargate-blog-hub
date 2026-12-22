@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-22T10:48:30+09:00",
+  "generatedAt": "2026-12-22T12:58:09+09:00",
   "hub": {
     "url": "https://blog.stargateedu.co.kr/",
-    "generator": "stargate-blog-hub · 2026-12-22 07:36 KST",
+    "generator": "stargate-blog-hub · 2026-12-22 12:50 KST",
     "proposalBaseline": "2026-10-24 06:04 KST"
   },
   "visitors": {
     "date": "2026-12-22",
-    "today": 0,
-    "total": 66,
+    "today": 3,
+    "total": 69,
     "source": "firebase",
     "endpoint": "https://stargate.stargate8225.workers.dev/api/blog-visitors",
     "note": "같은 브라우저 하루 1회. 누적은 일별 방문 합계. 실시간 조회는 blog.stargateedu.co.kr 출처만 허용됩니다."
@@ -224,18 +224,6 @@
       "onHome": true
     },
     {
-      "id": "naver-market-224513696438",
-      "title": "[공유] 나만의 AI 에이전트, 피클에 초대해요. 피클에 가입하면 서로의 피클끼리 이야기할 수 있어요. https://pickle.com/i/VTLHPHV3JT5S",
-      "url": "https://blog.naver.com/stargate8224/224513696438",
-      "publishedAt": "2026-12-12T18:34:32+09:00",
-      "channelId": "naver-market",
-      "topic": "부동산·경제",
-      "summary": "나만의 AI 에이전트, 피클에 초대해요. 피클에 가입하면 서로의 피클끼리 이야기할 수 있어요. https://pickle.com/i/VTLHPHV3JT5S https://pickle.com/i/VTLHPHV3JT5S",
-      "bodyHtml": null,
-      "read": "external",
-      "onHome": true
-    },
-    {
       "id": "naver-market-224513580909",
       "title": "피클 초대장",
       "url": "https://blog.naver.com/stargate8224/224513580909",
@@ -291,6 +279,18 @@
       "channelId": "naver-lab",
       "topic": "수학·AI",
       "summary": "오늘의 교육 뉴스 한국교육과정평가원(평가원)이 12월 3일 현장 교사용 자료 『KICE 현장의 재구성』에 「AI 소양 교육 강화를 위한 글로벌 프레임워크 분석」을 공개했습니다. 서울백산초 강혜주 교사가 집필했고, 수업 지도안·발표 자료·활동지는 평가원 누리집에서 받을 수 있습니다. 원고는 AI 소양을 이해·협업·공존·융…",
+      "bodyHtml": null,
+      "read": "external",
+      "onHome": true
+    },
+    {
+      "id": "naver-market-224507590778",
+      "title": "전국 법원 경매 신청 33만 건, 낙찰가율 58.3% — &#34;2022년 조정 장세 재연&#34; 전망을 데이터로 읽습니다",
+      "url": "https://blog.naver.com/stargate8224/224507590778",
+      "publishedAt": "2026-12-07T19:26:26+09:00",
+      "channelId": "naver-market",
+      "topic": "부동산·경제",
+      "summary": "공간계량·부동산 데이터를 다루는 전공자 관점에서 오늘의 기사를 함께 읽어보겠습니다. 1. 기사 핵심 요약 서울경제가 강은현 법무법인 명도 경매연구소장을 인터뷰해 경매시장 지표를 짚었습니다. 사례로 제시된 물건은 송파구 가락동 헬리오시티 85㎡입니다. 감정가 27억 9,000만 원인 이 물건은 한 달 전 유찰된 뒤 응찰자…",
       "bodyHtml": null,
       "read": "external",
       "onHome": true
