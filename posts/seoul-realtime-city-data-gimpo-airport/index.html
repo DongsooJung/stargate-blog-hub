@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서울 실시간 도시데이터와 김포공항 국내선 혼잡도, 지금 어디서 보나 | 스타게이트에듀</title>
+<meta name="description" content="서울시 실시간 도시데이터 45개 장소의 혼잡도와 김포공항 권역 추정 인구, 대시보드 보는 법을 정리했습니다. 김포공항 국내선 대기 시간은 한국공항공사 자료를 봐야 합니다.">
+<meta name="keywords" content="서울실시간도시데이터, 서울 실시간 도시데이터, 김포공항 국내선 혼잡도, 김포공항 혼잡도, 서울시 실시간 도시데이터, 실시간 혼잡도, 추정 인구, 따릉이, 서울 지하철 도착">
+<meta name="author" content="정동수">
+<meta property="og:title" content="서울 실시간 도시데이터와 김포공항 국내선 혼잡도, 지금 어디서 보나">
+<meta property="og:description" content="서울시 실시간 도시데이터 45개 장소 혼잡도와 김포공항 권역 추정 인구 3,750명(여유). 대시보드 보는 법을 정리했습니다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blog.stargateedu.co.kr/posts/seoul-realtime-city-data-gimpo-airport/">
+<meta property="og:site_name" content="스타게이트에듀 블로그">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:modified_time" content="2026-12-24">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://blog.stargateedu.co.kr/posts/seoul-realtime-city-data-gimpo-airport/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "서울 실시간 도시데이터와 김포공항 국내선 혼잡도, 지금 어디서 보나",
+  "description": "서울시 실시간 도시데이터 45개 장소의 혼잡도와 추정 인구, 김포공항·교통거점 혼잡도 표, 대시보드를 보는 법을 정리한 글.",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "inLanguage": "ko",
+  "author": {
+    "@type": "Person",
+    "name": "정동수",
+    "url": "https://blog.stargateedu.co.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "주식회사 별의문",
+    "alternateName": "스타게이트에듀",
+    "url": "https://www.stargateedu.co.kr/"
+  },
+  "mainEntityOfPage": "https://blog.stargateedu.co.kr/posts/seoul-realtime-city-data-gimpo-airport/",
+  "articleSection": "도시·교통 데이터",
+  "keywords": [
+    "서울 실시간 도시데이터",
+    "김포공항 국내선 혼잡도",
+    "김포공항 혼잡도",
+    "실시간 도시데이터",
+    "서울시 데이터"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "스타게이트에듀 블로그",
+      "item": "https://blog.stargateedu.co.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "직접 쓴 글",
+      "item": "https://blog.stargateedu.co.kr/posts/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "서울 실시간 도시데이터와 김포공항",
+      "item": "https://blog.stargateedu.co.kr/posts/seoul-realtime-city-data-gimpo-airport/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "서울 실시간 도시데이터는 어디서 볼 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "스타게이트에듀의 서울 실시간 도시데이터 대시보드에서 45개 장소의 추정 인구와 혼잡도, 예보, 지하철, 따릉이, 주차 정보를 한 화면으로 볼 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "김포공항 국내선 혼잡도는 몇 등급인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 12월 24일 11시 5분 기준 서울시 실시간 도시데이터의 김포공항 권역은 혼잡 등급 여유, 추정 인구 3,750명입니다. 이는 공항 일대 추정 유동인구이며 출국장 대기 시간이 아닙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "김포공항 국내선 보안검색 대기 시간은 어디서 보나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공공데이터포털에 공개된 한국공항공사 공항 혼잡도 정보에서 김포공항을 포함한 국내선 5개 공항의 체크인, 보안검색, 탑승 구간 대기 시간을 확인할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "생활인구가 2026년 7월 31일 값인 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "서울시가 250m 격자 방식으로 바꾸면서 행정동 생활인구 자료 생산을 2026년 7월 31일 이후 종료했기 때문입니다. 이 값을 최신 인구로 보면 안 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대시보드는 언제 갱신되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "매시간 갱신됩니다. 화면의 갱신 시각과 data.json의 snapshot_time을 함께 보면 어느 시점 기준 수치인지 알 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+       background:#fff;color:#1A1A1A;line-height:1.78;-webkit-text-size-adjust:100%}
+  a{color:#0B3D91}
+  .skip-link{position:absolute;left:-9999px;top:0;background:#0B3D91;color:#fff;padding:10px 16px;z-index:50}
+  .skip-link:focus{left:8px;top:8px}
+  header.top{border-bottom:1px solid #E5E9F0;background:#fff}
+  .top-inner{max-width:760px;margin:0 auto;padding:16px 20px;display:flex;flex-wrap:wrap;
+             align-items:center;justify-content:space-between;gap:10px}
+  .top-inner .brand{font-weight:800;color:#0B3D91;letter-spacing:-.02em;text-decoration:none;font-size:1rem}
+  .top-inner nav a{color:#444;text-decoration:none;font-size:.88rem;margin-left:14px}
+  .top-inner nav a:hover{color:#0B3D91}
+  main{max-width:760px;margin:0 auto;padding:36px 20px 24px}
+  .crumbs{font-size:.8rem;color:#6C757D;margin-bottom:16px}
+  .crumbs a{color:#0B3D91;text-decoration:none}
+  .crumbs a:hover{text-decoration:underline}
+  .meta-top{font-size:.82rem;color:#6C757D;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .meta-top .tag{background:#EEF2F9;color:#1E5BC6;border-radius:10px;padding:3px 10px;font-weight:600}
+  h1{font-size:2rem;line-height:1.35;letter-spacing:-.03em;margin-bottom:18px;font-weight:800}
+  .lede{font-size:1.05rem;color:#333;margin-bottom:26px}
+  h2{font-size:1.28rem;color:#0B3D91;letter-spacing:-.02em;margin:38px 0 12px;font-weight:700}
+  h3{font-size:1.05rem;color:#1A1A1A;margin:24px 0 8px;font-weight:700}
+  p{margin:0 0 14px;font-size:1rem;color:#242424}
+  ul,ol{margin:0 0 16px 22px}
+  li{margin:5px 0;font-size:1rem;color:#242424}
+  blockquote{border-left:3px solid #1E5BC6;background:#F7F9FC;padding:16px 18px;margin:22px 0;
+             border-radius:0 8px 8px 0;color:#22314C;font-size:1rem}
+  blockquote p{margin:0 0 8px;color:#22314C}
+  blockquote p:last-child{margin-bottom:0}
+  .table-wrap{overflow-x:auto;margin:18px 0 22px}
+  table{width:100%;border-collapse:collapse;font-size:.94rem;background:#fff}
+  th,td{border:1px solid #E5E9F0;padding:10px 12px;text-align:left;vertical-align:top;line-height:1.65}
+  th{background:#F7F9FC;color:#16253E;font-weight:700;white-space:nowrap}
+  .faq h3{font-size:1.02rem;margin:20px 0 6px}
+  .faq p{margin:0 0 10px}
+  .consult{border:1px solid #E5E9F0;border-radius:12px;padding:20px 22px;margin:28px 0;background:#FCFDFE}
+  .consult h2{margin:0 0 8px;font-size:1.05rem}
+  .consult p{margin:0 0 8px}
+  .consult p:last-child{margin-bottom:0}
+  .cta{display:inline-block;background:#0B3D91;color:#fff;text-decoration:none;font-weight:700;
+       padding:12px 22px;border-radius:24px;margin-top:6px;font-size:.98rem}
+  .cta:hover{background:#1E5BC6}
+  .note{font-size:.88rem;color:#6C757D;margin-top:10px}
+  .sources{font-size:.88rem;color:#4b5563;margin:8px 0 0 20px}
+  .sources li{margin:5px 0;font-size:.88rem;word-break:break-all}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 8px}
+  .tags span{font-size:.82rem;color:#1E5BC6;background:#EEF2F9;border-radius:10px;padding:4px 11px}
+  .more{border-top:1px solid #E5E9F0;margin-top:34px;padding-top:20px}
+  .more h2{margin-top:0;font-size:1.05rem}
+  .more ul{margin-left:20px}
+  .more li{font-size:.94rem}
+  footer{border-top:1px solid #E5E9F0;margin-top:20px;background:#fff}
+  .foot-inner{max-width:760px;margin:0 auto;padding:22px 20px 44px;color:#6C757D;font-size:.84rem}
+  .foot-inner a{color:#0B3D91;text-decoration:none}
+  @media (max-width:640px){ h1{font-size:1.62rem} main{padding-top:26px} }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="/">스타게이트에듀 블로그</a>
+    <nav aria-label="주요 메뉴">
+      <a href="/#topics-hub">주제별 허브</a>
+      <a href="/posts/">직접 쓴 글</a>
+      <a href="/#latest">외부 채널 글</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="위치 경로"><a href="/">홈</a> › <a href="/posts/">직접 쓴 글</a> › <span>서울 실시간 도시데이터와 김포공항</span></nav>
+
+  <div class="meta-top">
+    <span class="tag">도시·교통 데이터</span>
+    <span>2026년 12월 24일 발행</span>
+    <span>· 정동수</span>
+  </div>
+
+  <h1>서울 실시간 도시데이터와 김포공항 국내선 혼잡도, 지금 어디서 보나</h1>
+
+  <p class="lede">서울시 실시간 도시데이터는 서울 주요 장소의 통신사 인구 데이터와 교통, 환경 정보를 모아 보여 주는 자료다. 스타게이트에듀가 이 가운데 45개 장소를 대시보드로 보여 준다. 2026년 12월 24일 11시 5분 기준으로 45개 장소의 추정 인구는 70만 200명에서 75만 6,800명 사이이고, 평균 혼잡점수는 4점 만점에 1.22, 평균 기온은 3.3°C다.</p>
+
+  <h2>지금 가장 붐비는 곳</h2>
+  <p>혼잡 등급이 가장 높은 붐빔 단계인 곳은 2곳이다. 북서울꿈의숲, 월드컵공원이다.</p>
+
+  <h2>추정 인구 상위 7곳</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>장소</th><th>추정 인구</th><th>혼잡 등급</th></tr></thead>
+    <tbody>
+      <tr><td>여의도</td><td>85,000명</td><td>여유</td></tr>
+      <tr><td>홍대 관광특구</td><td>61,000명</td><td>여유</td></tr>
+      <tr><td>강남역</td><td>51,000명</td><td>여유</td></tr>
+      <tr><td>잠실 관광특구</td><td>49,000명</td><td>여유</td></tr>
+      <tr><td>명동 관광특구</td><td>37,000명</td><td>여유</td></tr>
+      <tr><td>신촌·이대역</td><td>25,000명</td><td>여유</td></tr>
+      <tr><td>건대입구역</td><td>25,000명</td><td>여유</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>12시 예보에서는 여의도가 102,500명으로 20.6% 늘어 보통, 홍대 관광특구는 71,000명으로 16.4% 늘어 보통, 강남역은 59,000명으로 15.7% 늘어 보통, 잠실 관광특구는 57,000명으로 16.3% 늘어 보통이 될 전망이다. 명동 관광특구는 51,000명으로 37.8% 늘지만 여유 단계다.</p>
+
+  <h2>지하철, 따릉이, 주차, 사고와 통제</h2>
+  <p>지하철은 강남, 잠실, 홍대입구, 서울, 고속터미널, 여의도, 건대입구, 명동 8개 역의 도착 예보 46건을 모았고 그중 12건이 진입이나 도착 임박이었다. 따릉이는 35,974대를 빌릴 수 있고 빈 대여소는 305곳이다. 시영주차장 여유면은 5,853면이고 사고와 통제는 2건이다.</p>
+
+  <h2>생활인구는 2026년 7월 31일 기준으로 멈춰 있다</h2>
+  <p>생활인구는 2026년 7월 31일 11시 기준 10,290,346명이다. 서울시가 250m 격자 방식으로 바꾸면서 행정동 생활인구 자료 생산을 2026년 7월 31일 이후 종료했기 때문에 이 값을 최신 인구로 보면 안 된다.</p>
+
+  <h2>김포공항 국내선 혼잡도는 어디서 보나</h2>
+  <p>대시보드에 김포공항·교통거점 혼잡도 표가 추가됐다. 2026년 12월 24일 11시 5분 기준 서울시 실시간 도시데이터의 김포공항 권역은 혼잡 등급 여유, 추정 인구 3,750명이다. 같은 표에 나오는 교통거점은 이렇다.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>지역</th><th>혼잡도</th><th>추정 인구</th></tr></thead>
+    <tbody>
+      <tr><td>김포공항</td><td>여유</td><td>3,750명</td></tr>
+      <tr><td>잠실역</td><td>여유</td><td>19,000명</td></tr>
+      <tr><td>가산디지털단지역</td><td>여유</td><td>15,000명</td></tr>
+      <tr><td>잠실종합운동장</td><td>보통</td><td>3,750명</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>김포공항은 상위 15곳 밖에 있어 혼잡 순위 표에는 나오지 않지만, 교통거점 표에서 따로 보여 준다. 45개 장소 전체 목록은 대시보드가 불러오는 data.json의 areas 항목에서 확인할 수 있다.</p>
+  <p>다만 이 수치는 서울시가 공항 일대 유동인구를 추정한 값이다. 김포공항 국내선 출국장 보안검색 대기 시간과는 다른 지표다. 김포공항 국내선 혼잡도를 찾는다면 공공데이터포털에 공개된 한국공항공사 공항 혼잡도 정보를 보면 된다. 이 자료는 김포공항을 포함한 국내선 5개 공항의 체크인, 보안검색, 탑승 구간 대기 시간을 제공한다.</p>
+  <p>혼잡도와 예보, 지하철, 따릉이, 주차 정보는 <a href="https://stargateedu.co.kr/ds-research-urban-analytics/">서울 실시간 도시데이터 대시보드</a> 한 화면에서 볼 수 있다. 대시보드는 매시간 갱신되므로 위 수치는 2026년 12월 24일 11시 5분 기준이다.</p>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <h3>Q. 서울 실시간 도시데이터는 어디서 볼 수 있나요?</h3>
+    <p>스타게이트에듀의 서울 실시간 도시데이터 대시보드에서 45개 장소의 추정 인구와 혼잡도, 예보, 지하철, 따릉이, 주차 정보를 한 화면으로 볼 수 있습니다.</p>
+    <h3>Q. 김포공항 국내선 혼잡도는 몇 등급인가요?</h3>
+    <p>2026년 12월 24일 11시 5분 기준 서울시 실시간 도시데이터의 김포공항 권역은 혼잡 등급 여유, 추정 인구 3,750명입니다. 이는 공항 일대 추정 유동인구이며 출국장 대기 시간이 아닙니다.</p>
+    <h3>Q. 김포공항 국내선 보안검색 대기 시간은 어디서 보나요?</h3>
+    <p>공공데이터포털에 공개된 한국공항공사 공항 혼잡도 정보에서 김포공항을 포함한 국내선 5개 공항의 체크인, 보안검색, 탑승 구간 대기 시간을 확인할 수 있습니다.</p>
+    <h3>Q. 생활인구가 2026년 7월 31일 값인 이유는 무엇인가요?</h3>
+    <p>서울시가 250m 격자 방식으로 바꾸면서 행정동 생활인구 자료 생산을 2026년 7월 31일 이후 종료했기 때문입니다. 이 값을 최신 인구로 보면 안 됩니다.</p>
+    <h3>Q. 대시보드는 언제 갱신되나요?</h3>
+    <p>매시간 갱신됩니다. 화면의 갱신 시각과 data.json의 snapshot_time을 함께 보면 어느 시점 기준 수치인지 알 수 있습니다.</p>
+  </div>
+
+  <h2>확인한 공식 자료</h2>
+  <ul class="sources">
+    <li><a href="https://stargateedu.co.kr/ds-research-urban-analytics/" target="_blank" rel="noopener">스타게이트에듀 서울 실시간 도시데이터 대시보드</a></li>
+    <li><a href="https://data.seoul.go.kr/dataList/OA-21285/A/1/datasetView.do" target="_blank" rel="noopener">서울시 실시간 도시데이터 (서울 열린데이터광장)</a></li>
+    <li><a href="https://www.data.go.kr/data/15159598/openapi.do" target="_blank" rel="noopener">한국공항공사_공항 혼잡도 정보_GW (공공데이터포털)</a></li>
+  </ul>
+
+  <div class="consult">
+    <h2>상담과 문의</h2>
+    <p>서울시 데이터나 공공 API를 모아 자동 갱신 대시보드가 필요하면 스타게이트에듀에 문의해 주세요.</p>
+    <p>대표전화 <a href="tel:070-8027-8225">070-8027-8225</a> · <a href="https://www.stargateedu.co.kr/inquiry/">1:1 문의 게시판</a> · <a href="https://www.stargateedu.co.kr/callback/">전화 상담 신청</a> · <a href="https://www.stargateedu.co.kr/consult/">1:1 멘토링</a></p>
+    <a class="cta" href="https://www.stargateedu.co.kr/inquiry/">스타게이트에듀에 문의하기</a>
+  </div>
+
+  <div class="tags">
+    <span>#서울실시간도시데이터</span><span>#김포공항혼잡도</span><span>#김포공항국내선</span><span>#실시간도시데이터</span><span>#서울시데이터</span>
+  </div>
+
+  <div class="more">
+    <h2>함께 보기</h2>
+    <ul>
+      <li><a href="/posts/soomgo-revenue-operating-profit-2025/">숨고 매출 719.8억, 영업이익 182억: 2025년 재무 정리</a></li>
+      <li><a href="/posts/2026-operating-profit-ranking-korea/">2026 영업이익 순위: 삼성전자 254조, SK하이닉스 181조, 국내 기업 1~10위</a></li>
+      <li><a href="https://stargateedu.co.kr/ds-research-urban-analytics/">스타게이트에듀 서울 실시간 도시데이터 대시보드</a></li>
+      <li><a href="/posts/">직접 쓴 글 전체 보기</a></li>
+      <li><a href="/">스타게이트에듀 블로그 홈</a></li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <p>© 2026 Stargate Corporation · 주식회사 별의문 · 대표전화 <a href="tel:070-8027-8225">070-8027-8225</a> · <a href="https://www.stargateedu.co.kr/">stargateedu.co.kr</a></p>
+  </div>
+</footer>
+</body>
+</html>
