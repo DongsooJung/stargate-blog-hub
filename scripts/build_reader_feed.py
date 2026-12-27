@@ -6,8 +6,11 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import re
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
@@ -19,6 +22,17 @@ OUT = ROOT / "app" / "feed.json"
 KST = timezone(timedelta(hours=9))
 HUB = "https://blog.stargateedu.co.kr/"
 UA = "stargate-blog-reader/1.0"
+FETCH_ATTEMPTS = 3
+FETCH_TIMEOUT = 20
+FETCH_BACKOFF = 2.0
+
+# 채널별 RSS 피드. 수집에 실패한 채널은 직전 피드 본문으로 대체한다.
+RSS_FEEDS = (
+    ("tistory", "https://dongsoo.tistory.com/rss"),
+    ("blogger", "https://jds0688.blogspot.com/feeds/posts/default?alt=rss"),
+    ("naver-market", "https://rss.blog.naver.com/stargate8224.xml"),
+    ("naver-lab", "https://rss.blog.naver.com/stargate8225.xml"),
+)
 ALLOW_TAGS = {"p", "br", "h2", "h3", "h4", "ul", "ol", "li", "blockquote", "strong", "em", "a", "pre", "code"}
 
 # 폐기된 피클 초대 코드. RSS 원문에 남아 있어도 읽기 앱 피드에는 노출하지 않습니다.
@@ -127,10 +141,38 @@ BLOGGER_TOPIC = {
 }
 
 
-def fetch(url: str) -> bytes:
+class FetchError(RuntimeError):
+    """재시도를 모두 소진한 뒤에도 원격 요청이 실패했을 때."""
+
+
+def fetch(
+    url: str,
+    *,
+    attempts: int = FETCH_ATTEMPTS,
+    timeout: float = FETCH_TIMEOUT,
+    backoff: float = FETCH_BACKOFF,
+) -> bytes:
+    """URL을 읽는다. 일시적 네트워크 오류·5xx는 지수 백오프로 다시 시도한다."""
     request = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return response.read()
+    last_error: Exception | None = None
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            if error.code < 500 and error.code != 429:
+                raise
+            last_error = error
+        except (OSError, http.client.HTTPException) as error:
+            last_error = error
+        if attempt < attempts:
+            delay = backoff * (2 ** (attempt - 1))
+            print(
+                f"warning: 요청 실패({attempt}/{attempts}) {url}: {last_error}. {delay:.0f}초 후 재시도",
+                flush=True,
+            )
+            time.sleep(delay)
+    raise FetchError(f"{url} 요청이 {attempts}회 모두 실패했습니다: {last_error}") from last_error
 
 
 def local_name(tag: str) -> str:
@@ -501,7 +543,7 @@ def keep_previous_generated_at(feed: dict, path: Path) -> None:
 def visitors() -> dict:
     endpoint = "https://stargate.stargate8225.workers.dev/api/blog-visitors"
     try:
-        payload = json.loads(fetch(endpoint).decode("utf-8"))
+        payload = json.loads(fetch(endpoint, attempts=2, timeout=10).decode("utf-8"))
         today = payload["today"]
         total = payload["total"]
         day = payload["date"]
@@ -517,24 +559,97 @@ def visitors() -> dict:
     }
 
 
+def previous_posts_by_url(path: Path) -> dict[str, dict]:
+    """직전 feed.json의 글을 URL 기준으로 색인한다. RSS 장애 시 본문 복구에 쓴다."""
+    try:
+        previous = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    posts = previous.get("posts") if isinstance(previous, dict) else None
+    if not isinstance(posts, list):
+        return {}
+    return {
+        canonical(post["url"]): post
+        for post in posts
+        if isinstance(post, dict) and post.get("url")
+    }
+
+
+def load_rss_indexes() -> tuple[list[dict[str, dict]], set[str]]:
+    """채널별 RSS 색인을 읽는다. 실패한 채널은 경고만 남기고 빈 색인으로 둔다."""
+    indexes: list[dict[str, dict]] = []
+    failed: set[str] = set()
+    for channel_id, url in RSS_FEEDS:
+        try:
+            indexes.append(parse_rss(fetch(url)))
+        except (FetchError, ElementTree.ParseError, OSError) as error:
+            failed.add(channel_id)
+            print(
+                f"::warning::RSS {channel_id} ({url}) 수집 실패 — 직전 피드 내용을 유지합니다: {error}",
+                flush=True,
+            )
+            indexes.append({})
+    return indexes, failed
+
+
+def restore_previous_posts(
+    posts: list[dict], previous: dict[str, dict], failed_channels: set[str]
+) -> int:
+    """RSS를 받지 못한 채널의 글은 직전 피드의 본문·요약·읽기 방식을 유지한다."""
+    restored = 0
+    for post in posts:
+        if post["channelId"] not in failed_channels or post["bodyHtml"]:
+            continue
+        old = previous.get(canonical(post["url"]))
+        if not old or not old.get("bodyHtml"):
+            continue
+        post["summary"] = old.get("summary") or post["summary"]
+        post["bodyHtml"] = old["bodyHtml"]
+        post["read"] = old.get("read") or post["read"]
+        restored += 1
+    return restored
+
+
+def keep_existing_feed(reason: object) -> bool:
+    """기존 feed.json이 있으면 그대로 두고 경고만 남긴다. 없으면 False."""
+    if not OUT.exists():
+        return False
+    print(f"::warning::허브 수집 실패 — 기존 feed.json을 그대로 유지합니다: {reason}", flush=True)
+    return True
+
+
 def main() -> None:
-    hub_html = fetch(HUB).decode("utf-8", "replace")
+    try:
+        hub_html = fetch(HUB).decode("utf-8", "replace")
+    except (FetchError, OSError) as error:
+        if keep_existing_feed(error):
+            return
+        raise
     generator, home = parse_hub(hub_html)
     if not home:
+        if keep_existing_feed("홈에서 최신 글을 찾지 못했습니다: 0편"):
+            return
         raise SystemExit("홈에서 최신 글을 찾지 못했습니다: 0편")
     # 홈 목록은 RSS 상황에 따라 20편보다 적을 수 있습니다(폐기 초대 코드 글 제외 포함).
     # 편수는 알리기만 하고, 있는 목록 그대로 피드를 만듭니다.
     if len(home) != 20:
         print(f"notice: 홈 최신 글이 20편이 아닙니다({len(home)}편). 있는 목록으로 피드를 만듭니다.")
-    indexes = [
-        parse_rss(fetch("https://dongsoo.tistory.com/rss")),
-        parse_rss(fetch("https://jds0688.blogspot.com/feeds/posts/default?alt=rss")),
-        parse_rss(fetch("https://rss.blog.naver.com/stargate8224.xml")),
-        parse_rss(fetch("https://rss.blog.naver.com/stargate8225.xml")),
-    ]
-    notion = json.loads(fetch(HUB + "posts/posts.json").decode("utf-8"))
-    math = json.loads(fetch(HUB + "math/posts.json").decode("utf-8"))
+    previous = previous_posts_by_url(OUT)
+    indexes, failed_channels = load_rss_indexes()
+    try:
+        notion = json.loads(fetch(HUB + "posts/posts.json").decode("utf-8"))
+        math = json.loads(fetch(HUB + "math/posts.json").decode("utf-8"))
+    except (FetchError, OSError, ValueError) as error:
+        if keep_existing_feed(error):
+            return
+        raise
     posts = [post_record(item, indexes, True) for item in home]
+    if failed_channels:
+        restored = restore_previous_posts(posts, previous, failed_channels)
+        print(
+            f"notice: RSS 장애 채널 {sorted(failed_channels)} — 직전 피드에서 {restored}건 본문 유지",
+            flush=True,
+        )
     posts.extend(notion_posts(notion))
     posts.extend(math_posts(math))
     feed = {
