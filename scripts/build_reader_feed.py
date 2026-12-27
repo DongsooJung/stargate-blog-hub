@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import json
 import re
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
@@ -127,10 +129,90 @@ BLOGGER_TOPIC = {
 }
 
 
-def fetch(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return response.read()
+DEFAULT_TIMEOUT = 15
+DEFAULT_RETRIES = 3
+DEFAULT_BACKOFF = 1.5
+RETRYABLE_HTTP_CODES = {408, 429, 500, 502, 503, 504}
+
+
+def fetch(
+    url: str,
+    *,
+    timeout: float = DEFAULT_TIMEOUT,
+    retries: int = DEFAULT_RETRIES,
+    backoff: float = DEFAULT_BACKOFF,
+    sleep=time.sleep,
+) -> bytes:
+    """URL을 읽는다. 타임아웃·일시 오류는 지수 백오프로 재시도한다."""
+    retries = max(1, retries)
+    last_error: Exception | None = None
+    for attempt in range(1, retries + 1):
+        request = urllib.request.Request(url, headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            error.close()
+            if error.code not in RETRYABLE_HTTP_CODES:
+                raise
+            last_error = error
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            last_error = error
+        if attempt < retries:
+            delay = backoff * (2 ** (attempt - 1))
+            print(f"warning: {url} 요청 실패 ({attempt}/{retries}): {last_error}; {delay:.1f}s 뒤 재시도")
+            sleep(delay)
+    assert last_error is not None
+    raise last_error
+
+
+def fetch_optional(url: str, label: str) -> bytes | None:
+    """소스 하나가 실패해도 전체 피드 생성을 멈추지 않도록 경고만 남기고 None을 돌려준다."""
+    try:
+        return fetch(url)
+    except Exception as error:  # noqa: BLE001 - 단일 소스 실패로 전체 피드를 깨지 않는다
+        print(f"warning: {label} ({url}) 가져오기 실패: {error}")
+        return None
+
+
+def fetch_json(url: str, label: str) -> dict | None:
+    data = fetch_optional(url, label)
+    if data is None:
+        return None
+    try:
+        payload = json.loads(data.decode("utf-8"))
+    except ValueError as error:
+        print(f"warning: {label} ({url}) JSON 해석 실패: {error}")
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def load_previous_feed(path: Path) -> dict:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def previous_channel_posts(previous: dict, channel_id: str) -> list[dict]:
+    return [
+        post
+        for post in previous.get("posts") or []
+        if isinstance(post, dict) and post.get("channelId") == channel_id
+    ]
+
+
+def previous_channel_index(previous: dict, channel_id: str) -> dict[str, dict]:
+    """이전 feed.json에서 그 채널 글의 본문/요약을 꺼내 실패한 RSS 대신 쓰는 색인."""
+    index: dict[str, dict] = {}
+    for post in previous_channel_posts(previous, channel_id):
+        url = post.get("url") or ""
+        body = post.get("bodyHtml") or post.get("summary") or ""
+        if not url or not body:
+            continue
+        index[canonical(url)] = {"title": post.get("title") or "", "body": body}
+    return index
 
 
 def local_name(tag: str) -> str:
@@ -390,6 +472,34 @@ def notion_posts(payload: dict) -> list[dict]:
     return posts
 
 
+RSS_FEEDS = [
+    ("tistory", "https://dongsoo.tistory.com/rss"),
+    ("blogger", "https://jds0688.blogspot.com/feeds/posts/default?alt=rss"),
+    ("naver-market", "https://rss.blog.naver.com/stargate8224.xml"),
+    ("naver-lab", "https://rss.blog.naver.com/stargate8225.xml"),
+]
+
+
+def rss_indexes(previous: dict, fetcher=fetch_optional) -> list[dict[str, dict]]:
+    """RSS 4곳을 읽어 본문 색인을 만든다. 실패한 피드는 이전 feed.json 항목으로 대체한다."""
+    indexes: list[dict[str, dict]] = []
+    for channel_id, url in RSS_FEEDS:
+        data = fetcher(url, f"{channel_id} RSS")
+        index: dict[str, dict] | None = None
+        if data is not None:
+            try:
+                index = parse_rss(data)
+            except ElementTree.ParseError as error:
+                print(f"warning: {channel_id} RSS ({url}) 해석 실패: {error}")
+        if not index:
+            index = previous_channel_index(previous, channel_id)
+            if index:
+                print(f"notice: {channel_id} RSS 대신 이전 feed.json의 글 {len(index)}건을 유지합니다.")
+        if index:
+            indexes.append(index)
+    return indexes
+
+
 def collection_report(posts: list[dict], notion_generated_at: str) -> dict:
     """채널별 수집 결과. 허브 빌더가 같은 목록을 feed.json으로 쓸 때도 이 모양을 유지한다."""
     home = [post for post in posts if post["onHome"]]
@@ -526,17 +636,29 @@ def main() -> None:
     # 편수는 알리기만 하고, 있는 목록 그대로 피드를 만듭니다.
     if len(home) != 20:
         print(f"notice: 홈 최신 글이 20편이 아닙니다({len(home)}편). 있는 목록으로 피드를 만듭니다.")
-    indexes = [
-        parse_rss(fetch("https://dongsoo.tistory.com/rss")),
-        parse_rss(fetch("https://jds0688.blogspot.com/feeds/posts/default?alt=rss")),
-        parse_rss(fetch("https://rss.blog.naver.com/stargate8224.xml")),
-        parse_rss(fetch("https://rss.blog.naver.com/stargate8225.xml")),
-    ]
-    notion = json.loads(fetch(HUB + "posts/posts.json").decode("utf-8"))
-    math = json.loads(fetch(HUB + "math/posts.json").decode("utf-8"))
+    previous = load_previous_feed(OUT)
+    indexes = rss_indexes(previous)
+    notion = fetch_json(HUB + "posts/posts.json", "Notion 글 목록")
+    math = fetch_json(HUB + "math/posts.json", "수학 문제 목록")
     posts = [post_record(item, indexes, True) for item in home]
-    posts.extend(notion_posts(notion))
-    posts.extend(math_posts(math))
+    if notion is not None:
+        posts.extend(notion_posts(notion))
+    else:
+        kept = previous_channel_posts(previous, "notion")
+        if kept:
+            print(f"notice: Notion 글 목록 대신 이전 feed.json의 글 {len(kept)}건을 유지합니다.")
+        posts.extend(kept)
+    if math is not None:
+        posts.extend(math_posts(math))
+        daily = daily_problem(math)
+    else:
+        kept = previous_channel_posts(previous, "math")
+        if kept:
+            print(f"notice: 수학 문제 목록 대신 이전 feed.json의 글 {len(kept)}건을 유지합니다.")
+        posts.extend(kept)
+        daily = previous.get("daily") or daily_problem({})
+    notion_archive = previous.get("notionArchive") or {}
+    notion_generated_at = notion.get("generated_at") if notion is not None else (notion_archive.get("generatedAt") or "")
     feed = {
         "generatedAt": datetime.now(KST).isoformat(timespec="seconds"),
         "hub": {
@@ -548,8 +670,8 @@ def main() -> None:
         "topics": TOPICS,
         "channels": CHANNELS,
         "posts": posts,
-        "daily": daily_problem(math),
-        "collection": collection_report(posts, notion.get("generated_at") or ""),
+        "daily": daily,
+        "collection": collection_report(posts, notion_generated_at),
         "web": {
             "feedback": "https://blog.stargateedu.co.kr/#feedback",
             "survey": "https://blog.stargateedu.co.kr/#survey",
@@ -565,8 +687,8 @@ def main() -> None:
             "package": "kr.co.stargateedu.blog",
         },
         "notionArchive": {
-            "generatedAt": notion.get("generated_at"),
-            "count": notion.get("count"),
+            "generatedAt": notion.get("generated_at") if notion is not None else notion_archive.get("generatedAt"),
+            "count": notion.get("count") if notion is not None else notion_archive.get("count"),
             "source": HUB + "posts/posts.json",
         },
     }
