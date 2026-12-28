@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>관세청 수출입무역통계 API 사용법: 2026년 11월 수출 1,216.7억 달러 | 스타게이트에듀</title>
+<meta name="description" content="2026년 11월 수출은 1,216.7억 달러, 수입은 730.2억 달러, 무역수지는 486.5억 달러입니다. 관세청 수출입무역통계를 공공데이터포털 오픈 API로 받는 방법과 응답 필드, 매월 15일 갱신 일정을 정리했습니다.">
+<meta name="keywords" content="관세청 수출입무역통계, 관세청 수출입 무역통계 api, 관세청 국가별 수출입실적, 관세청 품목별 수출입실적, 공공데이터포털 무역통계, 수출입 실적 API, 무역수지, getNationtradeList, getItemtradeList">
+<meta name="author" content="정동수">
+<meta property="og:title" content="관세청 수출입무역통계 API 사용법: 2026년 11월 수출 1,216.7억 달러">
+<meta property="og:description" content="2026년 11월 수출 1,216.7억 달러, 수입 730.2억 달러, 무역수지 486.5억 달러. 관세청 수출입무역통계를 공공데이터포털 오픈 API로 받는 방법을 정리했습니다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://blog.stargateedu.co.kr/posts/customs-trade-statistics-api-dashboard/">
+<meta property="og:site_name" content="스타게이트에듀 블로그">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:modified_time" content="2026-12-28">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://blog.stargateedu.co.kr/posts/customs-trade-statistics-api-dashboard/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/assets/stargate-tokens.css?v=20261017">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "관세청 수출입무역통계 API 사용법: 2026년 11월 수출 1,216.7억 달러",
+  "description": "2026년 11월 확정치와 관세청 국가별·품목별 수출입실적 API의 주소, 파라미터, 응답 필드, 받을 때 주의할 점을 정리한 글.",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "inLanguage": "ko",
+  "author": {
+    "@type": "Person",
+    "name": "정동수",
+    "url": "https://blog.stargateedu.co.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "주식회사 별의문",
+    "alternateName": "스타게이트에듀",
+    "url": "https://www.stargateedu.co.kr/"
+  },
+  "mainEntityOfPage": "https://blog.stargateedu.co.kr/posts/customs-trade-statistics-api-dashboard/",
+  "articleSection": "공공데이터와 무역",
+  "keywords": [
+    "관세청 수출입무역통계",
+    "관세청 수출입 무역통계 api",
+    "공공데이터포털 무역통계",
+    "getNationtradeList",
+    "무역수지"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "스타게이트에듀 블로그",
+      "item": "https://blog.stargateedu.co.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "직접 쓴 글",
+      "item": "https://blog.stargateedu.co.kr/posts/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "관세청 수출입무역통계 API",
+      "item": "https://blog.stargateedu.co.kr/posts/customs-trade-statistics-api-dashboard/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "관세청 수출입무역통계는 언제 나오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "매월 15일경 전월까지 자료가 공표됩니다. 2026년 11월 확정치는 2026년 12월 15일에 나왔습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "API를 쓰는 데 비용이 드나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "무료입니다. 공공데이터포털에서 활용신청을 하면 인증키가 발급됩니다. 개발계정은 하루 10,000회까지 호출할 수 있고, 국가별 수출입실적은 자동승인입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년 11월 수출, 수입, 무역수지는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "수출 1,216.7억 달러, 수입 730.2억 달러, 무역수지 486.5억 달러입니다. 수출은 전년 같은 달보다 100.3% 늘었습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "품목별로 보려면 어떤 API를 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "관세청 품목별 수출입실적(GW)을 쓰면 됩니다. HS코드 2, 4, 6, 10단위로 월별 수출입 금액과 중량을 줍니다. 국가별 구분은 없습니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+       background:#fff;color:#1A1A1A;line-height:1.78;-webkit-text-size-adjust:100%}
+  a{color:#0B3D91}
+  .skip-link{position:absolute;left:-9999px;top:0;background:#0B3D91;color:#fff;padding:10px 16px;z-index:50}
+  .skip-link:focus{left:8px;top:8px}
+  header.top{border-bottom:1px solid #E5E9F0;background:#fff}
+  .top-inner{max-width:760px;margin:0 auto;padding:16px 20px;display:flex;flex-wrap:wrap;
+             align-items:center;justify-content:space-between;gap:10px}
+  .top-inner .brand{font-weight:800;color:#0B3D91;letter-spacing:-.02em;text-decoration:none;font-size:1rem}
+  .top-inner nav a{color:#444;text-decoration:none;font-size:.88rem;margin-left:14px}
+  .top-inner nav a:hover{color:#0B3D91}
+  main{max-width:760px;margin:0 auto;padding:36px 20px 24px}
+  .crumbs{font-size:.8rem;color:#6C757D;margin-bottom:16px}
+  .crumbs a{color:#0B3D91;text-decoration:none}
+  .crumbs a:hover{text-decoration:underline}
+  .meta-top{font-size:.82rem;color:#6C757D;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .meta-top .tag{background:#EEF2F9;color:#1E5BC6;border-radius:10px;padding:3px 10px;font-weight:600}
+  h1{font-size:2rem;line-height:1.35;letter-spacing:-.03em;margin-bottom:18px;font-weight:800}
+  .lede{font-size:1.05rem;color:#333;margin-bottom:26px}
+  h2{font-size:1.28rem;color:#0B3D91;letter-spacing:-.02em;margin:38px 0 12px;font-weight:700}
+  h3{font-size:1.05rem;color:#1A1A1A;margin:24px 0 8px;font-weight:700}
+  p{margin:0 0 14px;font-size:1rem;color:#242424}
+  ul,ol{margin:0 0 16px 22px}
+  li{margin:5px 0;font-size:1rem;color:#242424}
+  blockquote{border-left:3px solid #1E5BC6;background:#F7F9FC;padding:16px 18px;margin:22px 0;
+             border-radius:0 8px 8px 0;color:#22314C;font-size:1rem}
+  blockquote p{margin:0 0 8px;color:#22314C}
+  blockquote p:last-child{margin-bottom:0}
+  .table-wrap{overflow-x:auto;margin:18px 0 22px}
+  table{width:100%;border-collapse:collapse;font-size:.94rem;background:#fff}
+  th,td{border:1px solid #E5E9F0;padding:10px 12px;text-align:left;vertical-align:top;line-height:1.65}
+  th{background:#F7F9FC;color:#16253E;font-weight:700;white-space:nowrap}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#EEF2F9;border-radius:4px;padding:1px 5px;word-break:break-all}
+  pre{background:#F7F9FC;border:1px solid #E5E9F0;border-radius:8px;padding:14px 16px;margin:14px 0 20px;overflow-x:auto;line-height:1.6}
+  pre code{background:none;padding:0;font-size:.86rem;color:#16253E;word-break:normal;white-space:pre}
+  .faq h3{font-size:1.02rem;margin:20px 0 6px}
+  .faq p{margin:0 0 10px}
+  .consult{border:1px solid #E5E9F0;border-radius:12px;padding:20px 22px;margin:28px 0;background:#FCFDFE}
+  .consult h2{margin:0 0 8px;font-size:1.05rem}
+  .consult p{margin:0 0 8px}
+  .consult p:last-child{margin-bottom:0}
+  .cta{display:inline-block;background:#0B3D91;color:#fff;text-decoration:none;font-weight:700;
+       padding:12px 22px;border-radius:24px;margin-top:6px;font-size:.98rem}
+  .cta:hover{background:#1E5BC6}
+  .note{font-size:.88rem;color:#6C757D;margin-top:10px}
+  .sources{font-size:.88rem;color:#4b5563;margin:8px 0 0 20px}
+  .sources li{margin:5px 0;font-size:.88rem;word-break:break-all}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 8px}
+  .tags span{font-size:.82rem;color:#1E5BC6;background:#EEF2F9;border-radius:10px;padding:4px 11px}
+  .more{border-top:1px solid #E5E9F0;margin-top:34px;padding-top:20px}
+  .more h2{margin-top:0;font-size:1.05rem}
+  .more ul{margin-left:20px}
+  .more li{font-size:.94rem}
+  footer{border-top:1px solid #E5E9F0;margin-top:20px;background:#fff}
+  .foot-inner{max-width:760px;margin:0 auto;padding:22px 20px 44px;color:#6C757D;font-size:.84rem}
+  .foot-inner a{color:#0B3D91;text-decoration:none}
+  @media (max-width:640px){ h1{font-size:1.62rem} main{padding-top:26px} }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="/">스타게이트에듀 블로그</a>
+    <nav aria-label="주요 메뉴">
+      <a href="/#topics-hub">주제별 허브</a>
+      <a href="/posts/">직접 쓴 글</a>
+      <a href="/#latest">외부 채널 글</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="위치 경로"><a href="/">홈</a> › <a href="/posts/">직접 쓴 글</a> › <span>관세청 수출입무역통계 API</span></nav>
+
+  <div class="meta-top">
+    <span class="tag">공공데이터와 무역</span>
+    <span>2026년 12월 28일 발행</span>
+    <span>· 정동수</span>
+  </div>
+
+  <h1>관세청 수출입무역통계 API 사용법: 2026년 11월 수출 1,216.7억 달러</h1>
+
+  <p class="lede">관세청 수출입무역통계는 수출입 신고 내용을 바탕으로 국가별, 품목별 실적을 집계한 공식 통계다. 관세청은 매월 15일경 전월까지의 자료를 현행화해 공표한다. 공공데이터포털은 같은 자료를 오픈 API 두 개로 무료로 제공한다. 관세청_국가별 수출입실적(GW)과 관세청_품목별 수출입실적(GW)이다.</p>
+
+  <p>이 글은 2026년 11월 확정치를 기준으로 두 API의 주소와 파라미터, 응답 필드, 받을 때 조심할 점을 정리한다. 통계 표를 직접 뒤지지 않고 코드로 받고 싶을 때 바로 쓸 수 있게 구성했다.</p>
+
+  <h2>2026년 11월 수출입무역통계 확정치</h2>
+  <p>관세청은 2026년 12월 15일 2026년 11월 확정 통계를 공표했다. 수출은 1,216.7억 달러, 수입은 730.2억 달러, 무역수지는 486.5억 달러다. 수출은 전월보다 5.5%, 전년 같은 달보다 100.3% 늘었다. 수입은 전월보다 0.4%, 전년 같은 달보다 42.4% 늘었다.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>구분</th><th>2026년 11월</th><th>2026년 10월</th><th>2025년 11월</th></tr></thead>
+    <tbody>
+      <tr><td>수출</td><td>121,674</td><td>115,375</td><td>60,753</td></tr>
+      <tr><td>수입</td><td>73,024</td><td>72,748</td><td>51,285</td></tr>
+      <tr><td>무역수지</td><td>48,650</td><td>42,627</td><td>9,468</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">단위는 백만 달러다. 2025년 11월 값은 2026년 12월 15일 공표 원문에 실린 전년 동월 값이다.</p>
+  <p>2026년 1월부터 11월까지 누계는 수출 1,051,813백만 달러, 수입 708,561백만 달러, 무역수지 343,252백만 달러다. 2025년 같은 기간 수출 639,816백만 달러와 비교하면 64.4% 늘었다.</p>
+  <p>이 숫자를 매달 손으로 옮겨 적지 않으려면 API로 받으면 된다. 아래에서 그 방법을 다룬다.</p>
+
+  <h2>국가별로 보면</h2>
+  <p>2026년 11월 수출 1,216.7억 달러 가운데 중국이 306.1억 달러로 25.2%를 차지했다. 미국이 262.4억 달러로 21.6%다. 두 나라를 합치면 46.8%다.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>순위</th><th>국가</th><th>수출</th><th>수입</th><th>무역수지</th><th>수출 비중</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>중국</td><td>30,608</td><td>18,804</td><td>11,804</td><td>25.2%</td></tr>
+      <tr><td>2</td><td>미국</td><td>26,236</td><td>8,492</td><td>17,743</td><td>21.6%</td></tr>
+      <tr><td>3</td><td>대만</td><td>10,748</td><td>6,384</td><td>4,364</td><td>8.8%</td></tr>
+      <tr><td>4</td><td>베트남</td><td>9,245</td><td>3,423</td><td>5,821</td><td>7.6%</td></tr>
+      <tr><td>5</td><td>홍콩</td><td>6,604</td><td>284</td><td>6,320</td><td>5.4%</td></tr>
+      <tr><td>9</td><td>일본</td><td>3,073</td><td>4,887</td><td>-1,814</td><td>2.5%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">단위는 백만 달러다. 스타게이트에듀 무역 대시보드의 2026년 11월 국가별 상위 40개국 표에서 발췌했다.</p>
+  <p>무역수지 흑자는 미국(177.4억 달러)과 중국(118.0억 달러)이 가장 컸다. 적자는 사우디아라비아(-27.3억 달러)와 일본(-18.1억 달러)이 컸다. 일본은 수출 30.7억 달러, 수입 48.9억 달러로 수입이 더 많다.</p>
+
+  <h2>공공데이터포털 API 두 개</h2>
+  <p>관세청 수출입무역통계를 API로 받을 수 있는 공공데이터포털 목록은 두 개다. 국가별 실적과 품목별 실적이다. 둘 다 무료이고 이용허락에 제한이 없다. 응답은 XML로 온다.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>구분</th><th>국가별 수출입실적(GW)</th><th>품목별 수출입실적(GW)</th></tr></thead>
+    <tbody>
+      <tr><td>공공데이터포털 목록</td><td>15101612</td><td>15101609</td></tr>
+      <tr><td>호출 주소</td><td><code>https://apis.data.go.kr/1220000/nationtrade/getNationtradeList</code></td><td><code>https://apis.data.go.kr/1220000/Itemtrade/getItemtradeList</code></td></tr>
+      <tr><td>필수 파라미터</td><td><code>serviceKey</code>, <code>strtYymm</code>, <code>endYymm</code></td><td><code>serviceKey</code>, <code>strtYymm</code>, <code>endYymm</code></td></tr>
+      <tr><td>선택 파라미터</td><td><code>cntyCd</code> (국가코드)</td><td><code>hsSgn</code> (HS코드)</td></tr>
+      <tr><td>응답 형식</td><td>XML</td><td>XML</td></tr>
+      <tr><td>개발계정 한도</td><td>하루 10,000회</td><td>하루 10,000회</td></tr>
+      <tr><td>운영계정 승인</td><td>자동승인</td><td>운영단계 심의승인</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>국가별 실적은 국가 분류를 무역통계부호의 ISO 국가코드 기준으로 한다. 수출은 최종목적국, 수입은 원산국 기준이다. 수출액은 FOB 신고미화금액이고, 수입액은 CIF 과세가격미화금액이다. 품목별 실적은 같은 자료를 HS코드 2단위, 4단위, 6단위, 10단위로 나눈다. 품목별 API에는 국가별 구분이 없다. 반대로 국가별 API에는 품목 구분이 없다.</p>
+
+  <h2>호출 예시</h2>
+  <p>2026년 11월 국가별 실적을 받는 주소는 이렇다.</p>
+  <pre><code>https://apis.data.go.kr/1220000/nationtrade/getNationtradeList?serviceKey=발급받은_인증키&amp;strtYymm=202611&amp;endYymm=202611</code></pre>
+  <p><code>strtYymm</code>과 <code>endYymm</code>은 여섯 자리 연월(YYYYMM)이다. 한 달만 받으려면 두 값에 같은 연월을 넣는다. 중국만 받으려면 <code>cntyCd=CN</code>을 붙인다.</p>
+  <p>공공데이터포털에서 활용신청을 하면 인증키가 바로 발급된다. 국가별 실적은 개발단계와 운영단계 모두 자동승인이다. 품목별 실적은 운영단계에서 심의승인을 거친다.</p>
+  <p>인증키를 URL에 넣어 호출하므로 로그 파일이나 공개 저장소에 주소를 그대로 남기지 않는다. Decoding 인증키를 쓰고, GitHub Actions 같은 자동화에서는 Secrets에 넣어 환경변수로 읽는다.</p>
+
+  <h2>응답 필드</h2>
+  <p>응답은 <code>&lt;response&gt;</code> 아래 <code>&lt;items&gt;</code>에 <code>&lt;item&gt;</code>이 반복되는 구조다. 2026년 11월 응답의 첫 항목은 이렇게 생겼다.</p>
+  <pre><code>&lt;item&gt;
+  &lt;balPayments&gt;11804138088&lt;/balPayments&gt;
+  &lt;expCnt&gt;115797&lt;/expCnt&gt;
+  &lt;expDlr&gt;30607767650&lt;/expDlr&gt;
+  &lt;impCnt&gt;2247019&lt;/impCnt&gt;
+  &lt;impDlr&gt;18803629562&lt;/impDlr&gt;
+  &lt;statCd&gt;CN&lt;/statCd&gt;
+  &lt;statCdCntnKor1&gt;중국&lt;/statCdCntnKor1&gt;
+  &lt;year&gt;2026.11&lt;/year&gt;
+&lt;/item&gt;</code></pre>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>필드</th><th>뜻</th><th>예</th></tr></thead>
+    <tbody>
+      <tr><td><code>statCd</code></td><td>국가코드 (ISO)</td><td>CN</td></tr>
+      <tr><td><code>statCdCntnKor1</code></td><td>국가명</td><td>중국</td></tr>
+      <tr><td><code>year</code></td><td>기간</td><td>2026.11</td></tr>
+      <tr><td><code>expDlr</code></td><td>수출금액 (달러, FOB)</td><td>30,607,767,650</td></tr>
+      <tr><td><code>impDlr</code></td><td>수입금액 (달러, CIF)</td><td>18,803,629,562</td></tr>
+      <tr><td><code>balPayments</code></td><td>무역수지 (달러)</td><td>11,804,138,088</td></tr>
+      <tr><td><code>expCnt</code></td><td>수출건수</td><td>115,797</td></tr>
+      <tr><td><code>impCnt</code></td><td>수입건수</td><td>2,247,019</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>2026년 11월 국가별 원응답에는 235개 국가와 지역 행이 온다. 총계 행은 따로 없다. 전체 합계는 235개 행의 <code>expDlr</code>, <code>impDlr</code>, <code>balPayments</code>를 모두 더한 뒤 1,000,000으로 나눠 백만 달러로 바꾼다. 원달러 합계는 수출 121,673,762,603달러, 수입 73,023,538,178달러, 무역수지 48,650,224,425달러다. 이를 백만 달러로 한 번에 반올림하면 121,674, 73,024, 48,650으로 공표 값과 같다.</p>
+
+  <h2>받을 때 조심할 점</h2>
+  <p>갱신 시점을 먼저 본다. 관세청은 매월 15일경 수출입 신고의 정정과 취하를 반영해 전월까지 자료를 현행화한다. 2026년 11월 자료도 12월 15일 공표분이다. 그래서 전월 값을 받은 뒤에도 16일 이후에 한 번 더 받아 정정분이 반영된 값을 확인하는 편이 안전하다. 자동화할 때는 최근 3개월을 매번 다시 받고, 그보다 오래된 확정 월은 건너뛰는 방식이 쓸 만하다.</p>
+  <p>상위 40개국만 더하면 총계가 아니다. 2026년 11월 수출 상위 40개국 합계는 118,291백만 달러로 전체 121,674백만 달러의 97.2%다. 남은 2.8%는 나머지 195개 국가와 지역이다. 전체 합계는 235개 행을 모두 더해서 낸다.</p>
+  <p>반올림은 마지막에 한 번만 한다. 나라마다 백만 달러로 반올림한 뒤 더하면 공표 값과 1백만 달러가 어긋날 수 있다. 원달러 값으로 합계와 무역수지를 계산한 다음 마지막에 한 번 반올림한다.</p>
+  <p>잠정치와 확정치를 섞지 않는다. 관세청은 확정 통계와 별도로 월초 수출입 동향, 1~20일 수출입 현황 같은 잠정 통계를 먼저 내보낸다. 기준과 기준일이 다르므로 두 값을 한 표에서 섞어 쓰지 않는다.</p>
+  <p>해외 IP에서 호출이 막히는 경우가 있다. 관세청 API 게이트웨이가 해외 IP를 403으로 차단할 때가 있어, 해외 서버에서 자동 수집할 때는 서울 리전 프록시를 경유해서 호출했다.</p>
+  <p>페이지 파라미터는 없다. 이 API의 요청변수는 인증키, 시작월, 종료월, 선택 국가코드 네 개다. <code>pageNo</code>, <code>numOfRows</code>, <code>totalCount</code> 같은 값은 요청에도 응답에도 없다.</p>
+
+  <h2>대시보드로 보기</h2>
+  <p>스타게이트에듀는 이 API를 매월 자동으로 받아 <a href="https://stargateedu.co.kr/trade/">무역 월별 대시보드</a>에 올린다. 2010년 1월부터 2026년 11월까지 203개월의 월별 수출, 수입, 무역수지와 국가별 상위 40개국 표가 들어 있다. 국가별 상세는 월을 고르면 나오고, 화면과 CSV로 내려받을 수 있다.</p>
+  <p>대시보드의 원본 데이터는 <a href="https://stargateedu.co.kr/trade/data.json">trade/data.json</a>에 있다. 다음 달 자료는 공표 뒤에 갱신된다.</p>
+  <p>기업 재무 데이터를 다룬 글은 <a href="https://blog.stargateedu.co.kr/posts/2026-operating-profit-ranking-korea/">2026 영업이익 순위</a>와 <a href="https://blog.stargateedu.co.kr/posts/soomgo-revenue-operating-profit-2025/">숨고 매출과 영업이익</a>에 있다. 서울시 데이터를 정리한 <a href="https://blog.stargateedu.co.kr/posts/seoul-realtime-city-data-gimpo-airport/">서울 실시간 도시데이터와 김포공항 국내선 혼잡도</a>도 데이터 대시보드 해설이다.</p>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+    <h3>Q. 관세청 수출입무역통계는 언제 나오나요?</h3>
+    <p>매월 15일경 전월까지 자료가 공표됩니다. 2026년 11월 확정치는 2026년 12월 15일에 나왔습니다.</p>
+    <h3>Q. API를 쓰는 데 비용이 드나요?</h3>
+    <p>무료입니다. 공공데이터포털에서 활용신청을 하면 인증키가 발급됩니다. 개발계정은 하루 10,000회까지 호출할 수 있고, 국가별 수출입실적은 자동승인입니다.</p>
+    <h3>Q. 2026년 11월 수출, 수입, 무역수지는 얼마인가요?</h3>
+    <p>수출 1,216.7억 달러, 수입 730.2억 달러, 무역수지 486.5억 달러입니다. 수출은 전년 같은 달보다 100.3% 늘었습니다.</p>
+    <h3>Q. 품목별로 보려면 어떤 API를 쓰나요?</h3>
+    <p>관세청 품목별 수출입실적(GW)을 쓰면 됩니다. HS코드 2, 4, 6, 10단위로 월별 수출입 금액과 중량을 줍니다. 국가별 구분은 없습니다.</p>
+  </div>
+
+  <h2>확인한 공식 자료</h2>
+  <ul class="sources">
+    <li><a href="https://www.tradedata.go.kr/" target="_blank" rel="noopener">관세청 수출입무역통계</a></li>
+    <li><a href="https://www.data.go.kr/data/15101612/openapi.do" target="_blank" rel="noopener">관세청_국가별 수출입실적(GW) (공공데이터포털)</a></li>
+    <li><a href="https://www.data.go.kr/data/15101609/openapi.do" target="_blank" rel="noopener">관세청_품목별 수출입실적(GW) (공공데이터포털)</a></li>
+    <li><a href="https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?bbsId=1362&amp;mi=2891&amp;nttSn=10186545&amp;nttSnUrl=055104141f73c4536c59a69ad7fcddda" target="_blank" rel="noopener">관세청 공식 발표 (2026년 12월 15일)</a></li>
+    <li><a href="https://stargateedu.co.kr/trade/" target="_blank" rel="noopener">스타게이트에듀 무역 월별 대시보드</a></li>
+    <li><a href="https://stargateedu.co.kr/trade/data.json" target="_blank" rel="noopener">대시보드 데이터 (trade/data.json)</a></li>
+  </ul>
+
+  <div class="consult">
+    <h2>상담과 문의</h2>
+    <p>공공데이터 API 수집이나 월별 자동 갱신 대시보드가 필요하면 스타게이트에듀에 문의해 주세요.</p>
+    <p>대표전화 <a href="tel:070-8027-8225">070-8027-8225</a></p>
+    <p>
+      <a href="https://www.stargateedu.co.kr/consult/?topic=research">데이터 리서치 상담 신청</a> /
+      <a href="https://www.stargateedu.co.kr/inquiry/">1:1 문의 게시판</a> /
+      <a href="https://www.stargateedu.co.kr/callback/">전화 상담 신청</a>
+    </p>
+    <a class="cta" href="https://www.stargateedu.co.kr/consult/?topic=research">데이터 리서치 상담 신청</a>
+  </div>
+
+  <div class="tags">
+    <span>#관세청</span><span>#수출입무역통계</span><span>#무역통계API</span><span>#공공데이터포털</span><span>#무역수지</span>
+  </div>
+
+  <div class="more">
+    <h2>함께 보기</h2>
+    <ul>
+      <li><a href="/posts/seoul-realtime-city-data-gimpo-airport/">서울 실시간 도시데이터와 김포공항 국내선 혼잡도, 지금 어디서 보나</a></li>
+      <li><a href="/posts/2026-operating-profit-ranking-korea/">2026 영업이익 순위: 삼성전자 254조, SK하이닉스 181조, 국내 기업 1~10위</a></li>
+      <li><a href="/posts/soomgo-revenue-operating-profit-2025/">숨고 매출 719.8억, 영업이익 182억: 2025년 재무 정리</a></li>
+      <li><a href="https://stargateedu.co.kr/trade/">스타게이트에듀 무역 월별 대시보드</a></li>
+      <li><a href="/posts/">직접 쓴 글 전체 보기</a></li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <p>© 2026 Stargate Corporation · 주식회사 별의문 · 대표전화 <a href="tel:070-8027-8225">070-8027-8225</a> · <a href="https://www.stargateedu.co.kr/">stargateedu.co.kr</a></p>
+  </div>
+</footer>
+</body>
+</html>

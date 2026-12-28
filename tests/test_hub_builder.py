@@ -78,7 +78,7 @@ class HubBuilderTests(unittest.TestCase):
         self.assertLess(html.index('id="notion-blog"'), html.index('id="latest"'))
         self.assertIn('id="stargate"', html)
         for prefix in ("/posts/info-naesin-guide-2026/", "/posts/gyeonggi-science-sw-ai-guide/", "/posts/koi-beginner-roadmap/", "/posts/one-person-company-5-ai-assistants/",
-                       "/posts/soomgo-revenue-operating-profit-2025/", "/posts/2026-operating-profit-ranking-korea/", "/posts/seoul-realtime-city-data-gimpo-airport/", "/posts/after-making-cost-disappears/", "/posts/jeonse-crisis-april-2028/"):
+                       "/posts/soomgo-revenue-operating-profit-2025/", "/posts/2026-operating-profit-ranking-korea/", "/posts/seoul-realtime-city-data-gimpo-airport/", "/posts/after-making-cost-disappears/", "/posts/jeonse-crisis-april-2028/", "/posts/customs-trade-statistics-api-dashboard/"):
             self.assertIn(prefix, html)
         self.assertIn("VTLHPHV3JT5S", html)
         self.assertNotIn("F3R5JJGKH8Q6", html)
